@@ -1,0 +1,21 @@
+{
+  "algorithm": "astar",
+  "num_locations": 21,
+  "num_orders": 20,
+  "unique_snapped_nodes": 11,
+  "total_off_diagonal_pairs": 420,
+  "unique_directed_node_pairs": 110,
+  "same_snapped_node_pairs_skipped": 38,
+  "queries_executed": 110,
+  "avoided_redundant_queries": 310,
+  "reachable_pairs": 420,
+  "unreachable_pairs_count": 0,
+  "total_explored_nodes": 24544,
+  "avg_explored_nodes_per_query": 223.13,
+  "search_execution_time_s": 0.175124,
+  "search_execution_time_ms": 175.124,
+  "total_execution_time_s": 0.179198,
+  "total_execution_time_ms": 179.198,
+  "mean_distance_km": 1.8892,
+  "max_distance_km": 3.1696
+}

@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_11b5cb7fd955e394775b14b0616a921a {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+    <div id="route-legend" style="
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 9999;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 12px 14px;
+        max-width: 380px;
+        max-height: 48vh;
+        overflow-y: auto;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 12px;
+        line-height: 1.4;">
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px;color:#111;">
+        Optimized Delivery Routes
+      </div>
+      <div style="font-size:11px;color:#555;margin-bottom:10px;">
+        Depot: <strong>DEPOT-BLR-01</strong> |
+        Total Distance: <strong>14.78 km</strong> |
+        Vehicles Used: <strong>3/4</strong>
+      </div>
+      
+            <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #eee;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>
+                  <span style="display:inline-block;width:12px;height:12px;
+                        background:#1f77b4;border-radius:2px;margin-right:6px;"></span>
+                  <strong>VEH-1</strong> (Load 0/100)
+                </span>
+                <span style='color:#777;'>0.00 km</span>
+              </div>
+              <div style="font-size:11px;color:#444;margin-top:3px;word-break:break-word;">
+                <em>Unused (at depot)</em>
+              </div>
+            </div>
+            
+            <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #eee;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>
+                  <span style="display:inline-block;width:12px;height:12px;
+                        background:#d62728;border-radius:2px;margin-right:6px;"></span>
+                  <strong>VEH-2</strong> (Load 94/100)
+                </span>
+                <span style='color:#111;font-weight:600;'>4.53 km</span>
+              </div>
+              <div style="font-size:11px;color:#444;margin-top:3px;word-break:break-word;">
+                DEPOT-BLR-01 -&gt; ORD-015 -&gt; ORD-009 -&gt; ORD-020 -&gt; ORD-004 -&gt; ORD-005 -&gt; ORD-006 -&gt; DEPOT-BLR-01
+              </div>
+            </div>
+            
+            <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #eee;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>
+                  <span style="display:inline-block;width:12px;height:12px;
+                        background:#2ca02c;border-radius:2px;margin-right:6px;"></span>
+                  <strong>VEH-3</strong> (Load 100/100)
+                </span>
+                <span style='color:#111;font-weight:600;'>6.37 km</span>
+              </div>
+              <div style="font-size:11px;color:#444;margin-top:3px;word-break:break-word;">
+                DEPOT-BLR-01 -&gt; ORD-003 -&gt; ORD-016 -&gt; ORD-010 -&gt; ORD-001 -&gt; ORD-019 -&gt; ORD-007 -&gt; ORD-008 -&gt; DEPOT-BLR-01
+              </div>
+            </div>
+            
+            <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #eee;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>
+                  <span style="display:inline-block;width:12px;height:12px;
+                        background:#9467bd;border-radius:2px;margin-right:6px;"></span>
+                  <strong>VEH-4</strong> (Load 94/100)
+                </span>
+                <span style='color:#111;font-weight:600;'>3.88 km</span>
+              </div>
+              <div style="font-size:11px;color:#444;margin-top:3px;word-break:break-word;">
+                DEPOT-BLR-01 -&gt; ORD-018 -&gt; ORD-011 -&gt; ORD-012 -&gt; ORD-002 -&gt; ORD-017 -&gt; ORD-013 -&gt; ORD-014 -&gt; DEPOT-BLR-01
+              </div>
+            </div>
+            
+    </div>
+    
+    
+            <div class="folium-map" id="map_11b5cb7fd955e394775b14b0616a921a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_11b5cb7fd955e394775b14b0616a921a = L.map(
+                "map_11b5cb7fd955e394775b14b0616a921a",
+                {
+                    center: [12.9352, 77.6245],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_11b5cb7fd955e394775b14b0616a921a);
+
+            
+
+        
+    
+            var tile_layer_8c91ccdd8314e0afeb1b599605307cab = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8c91ccdd8314e0afeb1b599605307cab.addTo(map_11b5cb7fd955e394775b14b0616a921a);
+        
+    
+            var feature_group_e9e6bbac87b052e372edbab061dddeb9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_e5f1dec17c1da0374942448a894e563c = L.marker(
+                [12.9352, 77.6245],
+                {
+}
+            ).addTo(feature_group_e9e6bbac87b052e372edbab061dddeb9);
+        
+    
+            var icon_809c693ef8c94b75a55ccca8e7587b88 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da137ec4e6500a301ad018954f3c629e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_5b0553c5d29b77b8f562e7826929b274 = $(`<div id="html_5b0553c5d29b77b8f562e7826929b274" style="width: 100.0%; height: 100.0%;"><strong>Depot: DEPOT-BLR-01</strong><br>Bengaluru Central Fulfillment Hub (Koramangala)<br>Coordinates: (12.9352, 77.6245)<br>Nearest Road Node: 309592695<br>Total Fleet Distance: 14.78 km</div>`)[0];
+                popup_da137ec4e6500a301ad018954f3c629e.setContent(html_5b0553c5d29b77b8f562e7826929b274);
+            
+        
+
+        marker_e5f1dec17c1da0374942448a894e563c.bindPopup(popup_da137ec4e6500a301ad018954f3c629e)
+        ;
+
+        
+    
+    
+            marker_e5f1dec17c1da0374942448a894e563c.bindTooltip(
+                `<div>
+                     Depot: DEPOT-BLR-01
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e5f1dec17c1da0374942448a894e563c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e5f1dec17c1da0374942448a894e563c.setIcon(icon_809c693ef8c94b75a55ccca8e7587b88);
+            
+    
+            feature_group_e9e6bbac87b052e372edbab061dddeb9.addTo(map_11b5cb7fd955e394775b14b0616a921a);
+        
+    
+            var feature_group_6063c0cb294ba948a41e6a5803e5dff0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_79b511394039d6b99f054e6897e6de91 = L.polyline(
+                [[12.9351935, 77.6244905], [12.9351623, 77.6245441], [12.9350001, 77.6248058], [12.9348683, 77.6250231], [12.9348193, 77.625057], [12.9346995, 77.6252477], [12.9343114, 77.6258944], [12.9342282, 77.6260208], [12.9339874, 77.6264094], [12.9339146, 77.6265231], [12.9338583, 77.6266225], [12.9337684, 77.626763], [12.9337112, 77.6268414], [12.9336544, 77.6269155], [12.9328899, 77.6275888], [12.932679, 77.6277721], [12.9323151, 77.6280719], [12.9319667, 77.6283415], [12.9317108, 77.6285282], [12.931599, 77.6285798], [12.9306749, 77.628987], [12.93001, 77.6292344], [12.9297646, 77.6303354], [12.9295532, 77.6313425], [12.9294358, 77.6319416], [12.929442, 77.6320645], [12.9296196, 77.6325113], [12.9297835, 77.6329031], [12.9298394, 77.6329605], [12.9298465, 77.6329953], [12.9298679, 77.6330992], [12.9298734, 77.6331786], [12.9298061, 77.6331811], [12.9297209, 77.6331887], [12.9288024, 77.6332701], [12.9273644, 77.633416], [12.9269216, 77.6334528], [12.9269173, 77.6333551], [12.9273119, 77.6333169], [12.927347, 77.6333136], [12.927629, 77.6332842], [12.9277004, 77.6332779], [12.927933, 77.6332532], [12.9281045, 77.6332379], [12.9281468, 77.6332341], [12.9281923, 77.63323], [12.9282884, 77.6332214], [12.9285374, 77.6332006], [12.9288882, 77.6331651], [12.9291294, 77.6331453], [12.9296149, 77.6331155], [12.9297056, 77.6331099], [12.9297186, 77.6331088], [12.9297981, 77.6331015], [12.929781, 77.6330152], [12.9297728, 77.6329746], [12.9297835, 77.6329031], [12.9296196, 77.6325113], [12.929442, 77.6320645], [12.9294358, 77.6319416], [12.9295532, 77.6313425], [12.9297646, 77.6303354], [12.93001, 77.6292344], [12.9300242, 77.6291664], [12.9303496, 77.6276105], [12.9303724, 77.6274511], [12.9304478, 77.6268215], [12.9305132, 77.6261452], [12.9305619, 77.6255487], [12.9306064, 77.6248423], [12.9306711, 77.624661], [12.9308518, 77.6241866], [12.9312415, 77.6231979], [12.9308195, 77.6230182], [12.9304106, 77.6228441], [12.930295, 77.6227949], [12.9300109, 77.6226739], [12.9302411, 77.6221345], [12.9298454, 77.6219773], [12.9295187, 77.6218475], [12.9290553, 77.621651], [12.9285868, 77.6214602], [12.9281284, 77.6212637], [12.9277791, 77.621122], [12.927751, 77.62111], [12.9276367, 77.6210614], [12.9275608, 77.6210315], [12.9274643, 77.6209908], [12.9275058, 77.6208789], [12.9275971, 77.6209204], [12.927686, 77.6209546], [12.9277357, 77.6209726], [12.929079, 77.6215176], [12.9302753, 77.6219947], [12.9303327, 77.6220176], [12.9309306, 77.622256], [12.931277, 77.6223941], [12.9315406, 77.622498], [12.9317164, 77.6225692], [12.9319288, 77.6226551], [12.9334559, 77.6232731], [12.9345359, 77.6237779], [12.9345854, 77.623801], [12.9349653, 77.6240716], [12.935187, 77.6243121], [12.9352418, 77.624374], [12.9352712, 77.6244108], [12.9351935, 77.6244905]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4.5}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+        var popup_6274e355aeedf3732591b9166aaa00fc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f02dc1467c088ea5f6e65caceccabeb8 = $(`<div id="html_f02dc1467c088ea5f6e65caceccabeb8" style="width: 100.0%; height: 100.0%;"><strong>VEH-2</strong><br>Distance: 4.53 km<br>Load: 94 / 100<br>Sequence: DEPOT-BLR-01 -&gt; ORD-015 -&gt; ORD-009 -&gt; ORD-020 -&gt; ORD-004 -&gt; ORD-005 -&gt; ORD-006 -&gt; DEPOT-BLR-01</div>`)[0];
+                popup_6274e355aeedf3732591b9166aaa00fc.setContent(html_f02dc1467c088ea5f6e65caceccabeb8);
+            
+        
+
+        poly_line_79b511394039d6b99f054e6897e6de91.bindPopup(popup_6274e355aeedf3732591b9166aaa00fc)
+        ;
+
+        
+    
+    
+            poly_line_79b511394039d6b99f054e6897e6de91.bindTooltip(
+                `<div>
+                     VEH-2 | 4.53 km | 6 stops
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26eb0fad3e1368a4f78ea37b298398a3 = L.circleMarker(
+                [12.8452, 77.6602],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+        var popup_d8f5e8e96f263230825bb96b349dde09 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e16b985db3f11ea17cfbfe7bebe3b9d5 = $(`<div id="html_e16b985db3f11ea17cfbfe7bebe3b9d5" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-015</strong><br>Vehicle: VEH-2 (Stop #1)<br>Package Demand: 25<br>Priority: High<br>Coordinates: (12.8452, 77.6602)</div>`)[0];
+                popup_d8f5e8e96f263230825bb96b349dde09.setContent(html_e16b985db3f11ea17cfbfe7bebe3b9d5);
+            
+        
+
+        circle_marker_26eb0fad3e1368a4f78ea37b298398a3.bindPopup(popup_d8f5e8e96f263230825bb96b349dde09)
+        ;
+
+        
+    
+    
+            circle_marker_26eb0fad3e1368a4f78ea37b298398a3.bindTooltip(
+                `<div>
+                     ORD-015 | VEH-2 Stop #1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_217152d8809af70034639b11eb6c7df7 = L.marker(
+                [12.8452, 77.6602],
+                {
+}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+            var div_icon_b5d01f27a20edaec6bf74277a7346626 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#d62728;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e1\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_b56155750dfd49128999db8dafd13f74 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e441e0f99abc8749093d5b8934288ba1 = $(`<div id="html_e441e0f99abc8749093d5b8934288ba1" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-015</strong><br>Vehicle: VEH-2 (Stop #1)<br>Package Demand: 25<br>Priority: High<br>Coordinates: (12.8452, 77.6602)</div>`)[0];
+                popup_b56155750dfd49128999db8dafd13f74.setContent(html_e441e0f99abc8749093d5b8934288ba1);
+            
+        
+
+        marker_217152d8809af70034639b11eb6c7df7.bindPopup(popup_b56155750dfd49128999db8dafd13f74)
+        ;
+
+        
+    
+    
+            marker_217152d8809af70034639b11eb6c7df7.bindTooltip(
+                `<div>
+                     ORD-015 | VEH-2 Stop #1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_217152d8809af70034639b11eb6c7df7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_217152d8809af70034639b11eb6c7df7.setIcon(div_icon_b5d01f27a20edaec6bf74277a7346626);
+            
+    
+            var circle_marker_786cb37906ab3c39d6d095b090010c13 = L.circleMarker(
+                [12.926, 77.6762],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+        var popup_6d23a1eceb367bc3d213bc789b66b49f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_d46411eea407cc2ce6ef052e59b5910d = $(`<div id="html_d46411eea407cc2ce6ef052e59b5910d" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-009</strong><br>Vehicle: VEH-2 (Stop #2)<br>Package Demand: 11<br>Priority: Medium<br>Coordinates: (12.9260, 77.6762)</div>`)[0];
+                popup_6d23a1eceb367bc3d213bc789b66b49f.setContent(html_d46411eea407cc2ce6ef052e59b5910d);
+            
+        
+
+        circle_marker_786cb37906ab3c39d6d095b090010c13.bindPopup(popup_6d23a1eceb367bc3d213bc789b66b49f)
+        ;
+
+        
+    
+    
+            circle_marker_786cb37906ab3c39d6d095b090010c13.bindTooltip(
+                `<div>
+                     ORD-009 | VEH-2 Stop #2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c9e365b40931de82c32067aaeedc426f = L.marker(
+                [12.926, 77.6762],
+                {
+}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+            var div_icon_f6d46515bcba275b5820f5707c92c6f7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#d62728;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e2\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_42c92321ec8abac1b76fd0f52da932b3 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b32bbdc0ef06c893ad970429ac9bf240 = $(`<div id="html_b32bbdc0ef06c893ad970429ac9bf240" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-009</strong><br>Vehicle: VEH-2 (Stop #2)<br>Package Demand: 11<br>Priority: Medium<br>Coordinates: (12.9260, 77.6762)</div>`)[0];
+                popup_42c92321ec8abac1b76fd0f52da932b3.setContent(html_b32bbdc0ef06c893ad970429ac9bf240);
+            
+        
+
+        marker_c9e365b40931de82c32067aaeedc426f.bindPopup(popup_42c92321ec8abac1b76fd0f52da932b3)
+        ;
+
+        
+    
+    
+            marker_c9e365b40931de82c32067aaeedc426f.bindTooltip(
+                `<div>
+                     ORD-009 | VEH-2 Stop #2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c9e365b40931de82c32067aaeedc426f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c9e365b40931de82c32067aaeedc426f.setIcon(div_icon_f6d46515bcba275b5820f5707c92c6f7);
+            
+    
+            var circle_marker_5e68129a2782e154c65214e7222a5754 = L.circleMarker(
+                [12.9107, 77.6844],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+        var popup_67cbba876e613de04eff345d39e618d9 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_de726a53e792e638f1fa4353ab362f43 = $(`<div id="html_de726a53e792e638f1fa4353ab362f43" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-020</strong><br>Vehicle: VEH-2 (Stop #3)<br>Package Demand: 16<br>Priority: High<br>Coordinates: (12.9107, 77.6844)</div>`)[0];
+                popup_67cbba876e613de04eff345d39e618d9.setContent(html_de726a53e792e638f1fa4353ab362f43);
+            
+        
+
+        circle_marker_5e68129a2782e154c65214e7222a5754.bindPopup(popup_67cbba876e613de04eff345d39e618d9)
+        ;
+
+        
+    
+    
+            circle_marker_5e68129a2782e154c65214e7222a5754.bindTooltip(
+                `<div>
+                     ORD-020 | VEH-2 Stop #3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9371e11946fb3176c8f2b4483a4c778e = L.marker(
+                [12.9107, 77.6844],
+                {
+}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+            var div_icon_9d40866fb21c660532fd44be86904456 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#d62728;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e3\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_43aba2b847877982ffc023e89098edd2 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1d1eeb3edbecb5885970dbc036fbf0f5 = $(`<div id="html_1d1eeb3edbecb5885970dbc036fbf0f5" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-020</strong><br>Vehicle: VEH-2 (Stop #3)<br>Package Demand: 16<br>Priority: High<br>Coordinates: (12.9107, 77.6844)</div>`)[0];
+                popup_43aba2b847877982ffc023e89098edd2.setContent(html_1d1eeb3edbecb5885970dbc036fbf0f5);
+            
+        
+
+        marker_9371e11946fb3176c8f2b4483a4c778e.bindPopup(popup_43aba2b847877982ffc023e89098edd2)
+        ;
+
+        
+    
+    
+            marker_9371e11946fb3176c8f2b4483a4c778e.bindTooltip(
+                `<div>
+                     ORD-020 | VEH-2 Stop #3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9371e11946fb3176c8f2b4483a4c778e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9371e11946fb3176c8f2b4483a4c778e.setIcon(div_icon_9d40866fb21c660532fd44be86904456);
+            
+    
+            var circle_marker_a25ba2fb6570a049b22b13c43a457e59 = L.circleMarker(
+                [12.9121, 77.6446],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+        var popup_650fbbb09441321b918e31115562705f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_f6ae352ae7e86255df031f1d8063f737 = $(`<div id="html_f6ae352ae7e86255df031f1d8063f737" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-004</strong><br>Vehicle: VEH-2 (Stop #4)<br>Package Demand: 10<br>Priority: High<br>Coordinates: (12.9121, 77.6446)</div>`)[0];
+                popup_650fbbb09441321b918e31115562705f.setContent(html_f6ae352ae7e86255df031f1d8063f737);
+            
+        
+
+        circle_marker_a25ba2fb6570a049b22b13c43a457e59.bindPopup(popup_650fbbb09441321b918e31115562705f)
+        ;
+
+        
+    
+    
+            circle_marker_a25ba2fb6570a049b22b13c43a457e59.bindTooltip(
+                `<div>
+                     ORD-004 | VEH-2 Stop #4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bc9cfb60efab663476b8a92eddada71c = L.marker(
+                [12.9121, 77.6446],
+                {
+}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+            var div_icon_bf806e10c80181a68cdea45a2102b07f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#d62728;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e4\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_e92b9a7bf2a877dea687aa33f289bbf6 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_2debb202321b46357b9d14c6c496073e = $(`<div id="html_2debb202321b46357b9d14c6c496073e" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-004</strong><br>Vehicle: VEH-2 (Stop #4)<br>Package Demand: 10<br>Priority: High<br>Coordinates: (12.9121, 77.6446)</div>`)[0];
+                popup_e92b9a7bf2a877dea687aa33f289bbf6.setContent(html_2debb202321b46357b9d14c6c496073e);
+            
+        
+
+        marker_bc9cfb60efab663476b8a92eddada71c.bindPopup(popup_e92b9a7bf2a877dea687aa33f289bbf6)
+        ;
+
+        
+    
+    
+            marker_bc9cfb60efab663476b8a92eddada71c.bindTooltip(
+                `<div>
+                     ORD-004 | VEH-2 Stop #4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bc9cfb60efab663476b8a92eddada71c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bc9cfb60efab663476b8a92eddada71c.setIcon(div_icon_bf806e10c80181a68cdea45a2102b07f);
+            
+    
+            var circle_marker_ed3705678da0bd5bd53a284c32d9977a = L.circleMarker(
+                [12.9166, 77.6101],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+        var popup_bf97fc2db79699294a2bce09d35891f5 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_66603f2940385411942f5227307a3747 = $(`<div id="html_66603f2940385411942f5227307a3747" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-005</strong><br>Vehicle: VEH-2 (Stop #5)<br>Package Demand: 18<br>Priority: Medium<br>Coordinates: (12.9166, 77.6101)</div>`)[0];
+                popup_bf97fc2db79699294a2bce09d35891f5.setContent(html_66603f2940385411942f5227307a3747);
+            
+        
+
+        circle_marker_ed3705678da0bd5bd53a284c32d9977a.bindPopup(popup_bf97fc2db79699294a2bce09d35891f5)
+        ;
+
+        
+    
+    
+            circle_marker_ed3705678da0bd5bd53a284c32d9977a.bindTooltip(
+                `<div>
+                     ORD-005 | VEH-2 Stop #5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5e6a556eeda9173a28d43f4658f4cbe0 = L.marker(
+                [12.9166, 77.6101],
+                {
+}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+            var div_icon_760730369fb8e85b9208173e9881e927 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#d62728;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e5\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_67dbc35f0fddba31260d1d5c4158a3da = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_d439fab25fa362be6bc5c139ff72e426 = $(`<div id="html_d439fab25fa362be6bc5c139ff72e426" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-005</strong><br>Vehicle: VEH-2 (Stop #5)<br>Package Demand: 18<br>Priority: Medium<br>Coordinates: (12.9166, 77.6101)</div>`)[0];
+                popup_67dbc35f0fddba31260d1d5c4158a3da.setContent(html_d439fab25fa362be6bc5c139ff72e426);
+            
+        
+
+        marker_5e6a556eeda9173a28d43f4658f4cbe0.bindPopup(popup_67dbc35f0fddba31260d1d5c4158a3da)
+        ;
+
+        
+    
+    
+            marker_5e6a556eeda9173a28d43f4658f4cbe0.bindTooltip(
+                `<div>
+                     ORD-005 | VEH-2 Stop #5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5e6a556eeda9173a28d43f4658f4cbe0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5e6a556eeda9173a28d43f4658f4cbe0.setIcon(div_icon_760730369fb8e85b9208173e9881e927);
+            
+    
+            var circle_marker_56ff0c0f14f8de0c1aae35fed4cc9f3b = L.circleMarker(
+                [12.9063, 77.5857],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+        var popup_1fa63d9d35879444ac8abbe21b9dc05f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_f27d82c963b092bb527e95a4dbfea37c = $(`<div id="html_f27d82c963b092bb527e95a4dbfea37c" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-006</strong><br>Vehicle: VEH-2 (Stop #6)<br>Package Demand: 14<br>Priority: Low<br>Coordinates: (12.9063, 77.5857)</div>`)[0];
+                popup_1fa63d9d35879444ac8abbe21b9dc05f.setContent(html_f27d82c963b092bb527e95a4dbfea37c);
+            
+        
+
+        circle_marker_56ff0c0f14f8de0c1aae35fed4cc9f3b.bindPopup(popup_1fa63d9d35879444ac8abbe21b9dc05f)
+        ;
+
+        
+    
+    
+            circle_marker_56ff0c0f14f8de0c1aae35fed4cc9f3b.bindTooltip(
+                `<div>
+                     ORD-006 | VEH-2 Stop #6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b7f5cd25055a6f8440ce6376bedd38fc = L.marker(
+                [12.9063, 77.5857],
+                {
+}
+            ).addTo(feature_group_6063c0cb294ba948a41e6a5803e5dff0);
+        
+    
+            var div_icon_2c4d6fdfb56065043b4b8580c23f72ce = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#d62728;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e6\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_ce6406a5ea14b09988aaeab0679c9094 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_06862b4b2b1597fce783f00e8090daf6 = $(`<div id="html_06862b4b2b1597fce783f00e8090daf6" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-006</strong><br>Vehicle: VEH-2 (Stop #6)<br>Package Demand: 14<br>Priority: Low<br>Coordinates: (12.9063, 77.5857)</div>`)[0];
+                popup_ce6406a5ea14b09988aaeab0679c9094.setContent(html_06862b4b2b1597fce783f00e8090daf6);
+            
+        
+
+        marker_b7f5cd25055a6f8440ce6376bedd38fc.bindPopup(popup_ce6406a5ea14b09988aaeab0679c9094)
+        ;
+
+        
+    
+    
+            marker_b7f5cd25055a6f8440ce6376bedd38fc.bindTooltip(
+                `<div>
+                     ORD-006 | VEH-2 Stop #6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b7f5cd25055a6f8440ce6376bedd38fc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b7f5cd25055a6f8440ce6376bedd38fc.setIcon(div_icon_2c4d6fdfb56065043b4b8580c23f72ce);
+            
+    
+            feature_group_6063c0cb294ba948a41e6a5803e5dff0.addTo(map_11b5cb7fd955e394775b14b0616a921a);
+        
+    
+            var feature_group_8b31c3c9090191b759670b71f8dbb22f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_77cf051587d18b19e4d78821db0f76ec = L.polyline(
+                [[12.9351935, 77.6244905], [12.9351655, 77.6244566], [12.9349264, 77.6241666], [12.9346329, 77.6239554], [12.9345998, 77.6239316], [12.9345265, 77.6238924], [12.9334225, 77.6233943], [12.9334559, 77.6232731], [12.9335338, 77.622865], [12.9335405, 77.622713], [12.9335466, 77.6225714], [12.9335621, 77.6221964], [12.9335812, 77.6215186], [12.9336416, 77.6202235], [12.9336872, 77.6196166], [12.9337, 77.6194237], [12.9337035, 77.619147], [12.9336457, 77.6187713], [12.9336043, 77.6185935], [12.9335359, 77.6182528], [12.9335424, 77.6181632], [12.9336022, 77.6179877], [12.933631, 77.6179034], [12.9338377, 77.617297], [12.9340096, 77.6168659], [12.9341284, 77.6166244], [12.9344379, 77.6162724], [12.9351313, 77.615808], [12.9352042, 77.6157604], [12.9353174, 77.6156865], [12.935517, 77.6155457], [12.935775, 77.6153649], [12.935787, 77.6153565], [12.9358402, 77.6153192], [12.9358928, 77.6152804], [12.9359885, 77.6154743], [12.9360717, 77.6156412], [12.936158, 77.615845], [12.9363137, 77.6161708], [12.9363263, 77.6162207], [12.9363358, 77.6162669], [12.9363448, 77.6163644], [12.9363472, 77.6164417], [12.9363499, 77.6167491], [12.9363518, 77.6167813], [12.9363594, 77.6169695], [12.9363607, 77.6170017], [12.9363661, 77.6172596], [12.9363772, 77.6173141], [12.9363876, 77.6174065], [12.9364103, 77.6174849], [12.9364386, 77.6175495], [12.9364605, 77.6175933], [12.936576, 77.6177658], [12.936524, 77.6178281], [12.9364909, 77.6178783], [12.9363002, 77.6181878], [12.9358237, 77.6189941], [12.9361142, 77.6191864], [12.9359272, 77.6194968], [12.936255, 77.61971], [12.9365196, 77.6198948], [12.9368231, 77.6200902], [12.9368678, 77.620119], [12.9367451, 77.6203267], [12.9365638, 77.620623], [12.9363405, 77.6209764], [12.9360656, 77.6214105], [12.9359579, 77.6215914], [12.9357389, 77.6219474], [12.9357937, 77.6219913], [12.9361069, 77.6222582], [12.9369318, 77.6229311], [12.9375973, 77.6234995], [12.9379837, 77.6238238], [12.9382468, 77.6235961], [12.9383089, 77.6235423], [12.9385432, 77.6238341], [12.9387453, 77.6240804], [12.9395944, 77.6251154], [12.9398042, 77.6253216], [12.9398239, 77.6253404], [12.9398501, 77.6253654], [12.9399056, 77.6254211], [12.9399581, 77.6254775], [12.9399808, 77.6255013], [12.9401666, 77.6256958], [12.9402155, 77.625747], [12.9402895, 77.6258212], [12.9403441, 77.6258879], [12.9404006, 77.6260387], [12.9404489, 77.6261829], [12.9405388, 77.626491], [12.9406385, 77.6267673], [12.9407171, 77.6269256], [12.9407332, 77.6269718], [12.9407792, 77.6270917], [12.9409573, 77.6276734], [12.9411334, 77.6276676], [12.941126, 77.6278105], [12.941383, 77.6278585], [12.9414077, 77.6278624], [12.9415993, 77.6278974], [12.9416622, 77.6279085], [12.9416816, 77.627912], [12.9418184, 77.6279371], [12.9418834, 77.6279527], [12.941972, 77.6279704], [12.9420968, 77.6279918], [12.9421939, 77.6280162], [12.9423737, 77.6280555], [12.9424768, 77.6280923], [12.9425933, 77.628145], [12.9426893, 77.6281987], [12.9428792, 77.6283023], [12.9430497, 77.6283953], [12.9431204, 77.6284178], [12.9434075, 77.6284627], [12.9435376, 77.6284814], [12.9435863, 77.6284906], [12.9437062, 77.628504], [12.9437888, 77.6285132], [12.9441243, 77.628553], [12.9441723, 77.6281312], [12.9441717, 77.6281257], [12.9441692, 77.6281181], [12.9441717, 77.6281257], [12.9441723, 77.6281312], [12.9441243, 77.628553], [12.9437888, 77.6285132], [12.9437062, 77.628504], [12.9435863, 77.6284906], [12.9435376, 77.6284814], [12.9434075, 77.6284627], [12.9431204, 77.6284178], [12.9430125, 77.6285339], [12.9430029, 77.6285438], [12.9427013, 77.628851], [12.9426251, 77.6288876], [12.9425144, 77.6289262], [12.9424332, 77.6292724], [12.942429, 77.6292988], [12.9423365, 77.62971], [12.9425702, 77.6297895], [12.9428377, 77.629879], [12.9428526, 77.629884], [12.9428614, 77.6298961], [12.942863, 77.6299142], [12.9428153, 77.6301147], [12.9427585, 77.6303065], [12.9426787, 77.6305023], [12.9425488, 77.6307041], [12.9424668, 77.6308779], [12.9427367, 77.6307638], [12.9431121, 77.6305894], [12.9433124, 77.6304964], [12.9435032, 77.6304078], [12.9436682, 77.6303312], [12.9436986, 77.6303171], [12.9439172, 77.6302239], [12.9438723, 77.6298705], [12.9440074, 77.629845], [12.943992, 77.6295674], [12.9441546, 77.6295703], [12.943992, 77.6295674], [12.9440074, 77.629845], [12.9438723, 77.6298705], [12.9439172, 77.6302239], [12.9436986, 77.6303171], [12.9436682, 77.6303312], [12.9435032, 77.6304078], [12.9433124, 77.6304964], [12.9431121, 77.6305894], [12.9427367, 77.6307638], [12.9424668, 77.6308779], [12.942409, 77.6309065], [12.9421873, 77.6310161], [12.9419677, 77.6311125], [12.941747, 77.6312036], [12.9414359, 77.6313242], [12.9411236, 77.6314521], [12.9408636, 77.6315635], [12.940375, 77.6317805], [12.9402343, 77.6318397], [12.9401168, 77.6318892], [12.9397041, 77.6320735], [12.9392351, 77.6323159], [12.939019, 77.6324252], [12.9388058, 77.6325533], [12.9386995, 77.6326172], [12.9386664, 77.6326356], [12.9386491, 77.6326453], [12.9386278, 77.6326572], [12.9385725, 77.632689], [12.9384471, 77.6327689], [12.9383568, 77.6328208], [12.938119, 77.6329292], [12.9377472, 77.6330994], [12.9376662, 77.6331456], [12.9375995, 77.6331872], [12.9375202, 77.6332347], [12.9374218, 77.6333038], [12.9372545, 77.6334434], [12.9371518, 77.6335297], [12.9372545, 77.6334434], [12.9374218, 77.6333038], [12.9375202, 77.6332347], [12.9375995, 77.6331872], [12.9376662, 77.6331456], [12.9377472, 77.6330994], [12.938119, 77.6329292], [12.9383568, 77.6328208], [12.9384471, 77.6327689], [12.9384714, 77.6317931], [12.9384651, 77.6316793], [12.9384426, 77.6311339], [12.9384422, 77.6308833], [12.9384318, 77.6305999], [12.9384373, 77.6303383], [12.9384423, 77.6301075], [12.9384552, 77.6296591], [12.9384533, 77.629489], [12.9384337, 77.6293303], [12.9384034, 77.629189], [12.9382965, 77.6288703], [12.9382646, 77.6287795], [12.9382356, 77.6286878], [12.938179, 77.6285411], [12.9381191, 77.6284201], [12.9380641, 77.6283057], [12.9379981, 77.6281756], [12.9378841, 77.6279541], [12.937751, 77.6277041], [12.9376121, 77.6274688], [12.9374897, 77.6272877], [12.9373044, 77.6270752], [12.9372886, 77.6270563], [12.937249, 77.6270053], [12.937197, 77.626942], [12.9369729, 77.6266664], [12.9368612, 77.6265291], [12.9360846, 77.6255428], [12.935289, 77.6246084], [12.9351935, 77.6244905]],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2ca02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4.5}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_a9c835700a070dd87514b33799b330d0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0811e2341a5842b78ad42cf06d4be771 = $(`<div id="html_0811e2341a5842b78ad42cf06d4be771" style="width: 100.0%; height: 100.0%;"><strong>VEH-3</strong><br>Distance: 6.37 km<br>Load: 100 / 100<br>Sequence: DEPOT-BLR-01 -&gt; ORD-003 -&gt; ORD-016 -&gt; ORD-010 -&gt; ORD-001 -&gt; ORD-019 -&gt; ORD-007 -&gt; ORD-008 -&gt; DEPOT-BLR-01</div>`)[0];
+                popup_a9c835700a070dd87514b33799b330d0.setContent(html_0811e2341a5842b78ad42cf06d4be771);
+            
+        
+
+        poly_line_77cf051587d18b19e4d78821db0f76ec.bindPopup(popup_a9c835700a070dd87514b33799b330d0)
+        ;
+
+        
+    
+    
+            poly_line_77cf051587d18b19e4d78821db0f76ec.bindTooltip(
+                `<div>
+                     VEH-3 | 6.37 km | 7 stops
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2f6bde0fe4c8f2f254c63ca4aa5d6b3 = L.circleMarker(
+                [12.9308, 77.5838],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_d3671ab60a30a94017341dd25d5bf6eb = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_69a20c3c0eab801a894a26ddd8d1e09d = $(`<div id="html_69a20c3c0eab801a894a26ddd8d1e09d" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-003</strong><br>Vehicle: VEH-3 (Stop #1)<br>Package Demand: 15<br>Priority: Medium<br>Coordinates: (12.9308, 77.5838)</div>`)[0];
+                popup_d3671ab60a30a94017341dd25d5bf6eb.setContent(html_69a20c3c0eab801a894a26ddd8d1e09d);
+            
+        
+
+        circle_marker_c2f6bde0fe4c8f2f254c63ca4aa5d6b3.bindPopup(popup_d3671ab60a30a94017341dd25d5bf6eb)
+        ;
+
+        
+    
+    
+            circle_marker_c2f6bde0fe4c8f2f254c63ca4aa5d6b3.bindTooltip(
+                `<div>
+                     ORD-003 | VEH-3 Stop #1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_086579338204b18d18b0053a3107d2d5 = L.marker(
+                [12.9308, 77.5838],
+                {
+}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+            var div_icon_e7e48916adf4020a7f568a2634aad5ae = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#2ca02c;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e1\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_b2393857c259bf944b18e1be6d3f86ca = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1c63d3ffc023699e24e31ccbdf8fec37 = $(`<div id="html_1c63d3ffc023699e24e31ccbdf8fec37" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-003</strong><br>Vehicle: VEH-3 (Stop #1)<br>Package Demand: 15<br>Priority: Medium<br>Coordinates: (12.9308, 77.5838)</div>`)[0];
+                popup_b2393857c259bf944b18e1be6d3f86ca.setContent(html_1c63d3ffc023699e24e31ccbdf8fec37);
+            
+        
+
+        marker_086579338204b18d18b0053a3107d2d5.bindPopup(popup_b2393857c259bf944b18e1be6d3f86ca)
+        ;
+
+        
+    
+    
+            marker_086579338204b18d18b0053a3107d2d5.bindTooltip(
+                `<div>
+                     ORD-003 | VEH-3 Stop #1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_086579338204b18d18b0053a3107d2d5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_086579338204b18d18b0053a3107d2d5.setIcon(div_icon_e7e48916adf4020a7f568a2634aad5ae);
+            
+    
+            var circle_marker_84c3e1ee346da897f05e0e76f4023336 = L.circleMarker(
+                [12.9255, 77.5468],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_a94950d78c1c61a8939459da2d969a8f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6da3bac597c8c0c8376187038a77c53f = $(`<div id="html_6da3bac597c8c0c8376187038a77c53f" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-016</strong><br>Vehicle: VEH-3 (Stop #2)<br>Package Demand: 12<br>Priority: Low<br>Coordinates: (12.9255, 77.5468)</div>`)[0];
+                popup_a94950d78c1c61a8939459da2d969a8f.setContent(html_6da3bac597c8c0c8376187038a77c53f);
+            
+        
+
+        circle_marker_84c3e1ee346da897f05e0e76f4023336.bindPopup(popup_a94950d78c1c61a8939459da2d969a8f)
+        ;
+
+        
+    
+    
+            circle_marker_84c3e1ee346da897f05e0e76f4023336.bindTooltip(
+                `<div>
+                     ORD-016 | VEH-3 Stop #2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_585bdccc566fd6ab0f11ef1da8c4081f = L.marker(
+                [12.9255, 77.5468],
+                {
+}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+            var div_icon_d2c7fe40e8610186e0dc4336516dd2b8 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#2ca02c;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e2\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_193a3e7be1cb2610d7cc96f1544b3935 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_68be54dc622e6b71c58c4e4d32dce82f = $(`<div id="html_68be54dc622e6b71c58c4e4d32dce82f" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-016</strong><br>Vehicle: VEH-3 (Stop #2)<br>Package Demand: 12<br>Priority: Low<br>Coordinates: (12.9255, 77.5468)</div>`)[0];
+                popup_193a3e7be1cb2610d7cc96f1544b3935.setContent(html_68be54dc622e6b71c58c4e4d32dce82f);
+            
+        
+
+        marker_585bdccc566fd6ab0f11ef1da8c4081f.bindPopup(popup_193a3e7be1cb2610d7cc96f1544b3935)
+        ;
+
+        
+    
+    
+            marker_585bdccc566fd6ab0f11ef1da8c4081f.bindTooltip(
+                `<div>
+                     ORD-016 | VEH-3 Stop #2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_585bdccc566fd6ab0f11ef1da8c4081f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_585bdccc566fd6ab0f11ef1da8c4081f.setIcon(div_icon_d2c7fe40e8610186e0dc4336516dd2b8);
+            
+    
+            var circle_marker_96f900dbbe3342167c3bf62823c4464d = L.circleMarker(
+                [12.9817, 77.6285],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_8f4ccfe39dc363cd8cce0d1fa54ec05b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_35bc7d940a8859165dafdecac526e7c6 = $(`<div id="html_35bc7d940a8859165dafdecac526e7c6" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-010</strong><br>Vehicle: VEH-3 (Stop #3)<br>Package Demand: 9<br>Priority: Low<br>Coordinates: (12.9817, 77.6285)</div>`)[0];
+                popup_8f4ccfe39dc363cd8cce0d1fa54ec05b.setContent(html_35bc7d940a8859165dafdecac526e7c6);
+            
+        
+
+        circle_marker_96f900dbbe3342167c3bf62823c4464d.bindPopup(popup_8f4ccfe39dc363cd8cce0d1fa54ec05b)
+        ;
+
+        
+    
+    
+            circle_marker_96f900dbbe3342167c3bf62823c4464d.bindTooltip(
+                `<div>
+                     ORD-010 | VEH-3 Stop #3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cc61b7fcc358078b1b54f3832ace8aba = L.marker(
+                [12.9817, 77.6285],
+                {
+}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+            var div_icon_aa4104dfd64674db6bed771a2fcb2611 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#2ca02c;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e3\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_cbc28dda1633fab43f67af306ccbc897 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6151d165e055ad7ffad158727488db40 = $(`<div id="html_6151d165e055ad7ffad158727488db40" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-010</strong><br>Vehicle: VEH-3 (Stop #3)<br>Package Demand: 9<br>Priority: Low<br>Coordinates: (12.9817, 77.6285)</div>`)[0];
+                popup_cbc28dda1633fab43f67af306ccbc897.setContent(html_6151d165e055ad7ffad158727488db40);
+            
+        
+
+        marker_cc61b7fcc358078b1b54f3832ace8aba.bindPopup(popup_cbc28dda1633fab43f67af306ccbc897)
+        ;
+
+        
+    
+    
+            marker_cc61b7fcc358078b1b54f3832ace8aba.bindTooltip(
+                `<div>
+                     ORD-010 | VEH-3 Stop #3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cc61b7fcc358078b1b54f3832ace8aba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cc61b7fcc358078b1b54f3832ace8aba.setIcon(div_icon_aa4104dfd64674db6bed771a2fcb2611);
+            
+    
+            var circle_marker_c4903cdbdfc6db03579f8798a46aedc1 = L.circleMarker(
+                [12.9784, 77.6408],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_493b4ba746d4f52ca5eb7c091056e2c3 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_eabcf980c4ef29ce60231de393703af5 = $(`<div id="html_eabcf980c4ef29ce60231de393703af5" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-001</strong><br>Vehicle: VEH-3 (Stop #4)<br>Package Demand: 12<br>Priority: High<br>Coordinates: (12.9784, 77.6408)</div>`)[0];
+                popup_493b4ba746d4f52ca5eb7c091056e2c3.setContent(html_eabcf980c4ef29ce60231de393703af5);
+            
+        
+
+        circle_marker_c4903cdbdfc6db03579f8798a46aedc1.bindPopup(popup_493b4ba746d4f52ca5eb7c091056e2c3)
+        ;
+
+        
+    
+    
+            circle_marker_c4903cdbdfc6db03579f8798a46aedc1.bindTooltip(
+                `<div>
+                     ORD-001 | VEH-3 Stop #4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_909dc3d321648418d72970684246c39c = L.marker(
+                [12.9784, 77.6408],
+                {
+}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+            var div_icon_f85728abb5c05ef56057f72d14861d0c = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#2ca02c;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e4\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_9efad92703cd7919fb36cd7c4373aeed = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6507fb86ce4e43b245d19f4532093ba4 = $(`<div id="html_6507fb86ce4e43b245d19f4532093ba4" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-001</strong><br>Vehicle: VEH-3 (Stop #4)<br>Package Demand: 12<br>Priority: High<br>Coordinates: (12.9784, 77.6408)</div>`)[0];
+                popup_9efad92703cd7919fb36cd7c4373aeed.setContent(html_6507fb86ce4e43b245d19f4532093ba4);
+            
+        
+
+        marker_909dc3d321648418d72970684246c39c.bindPopup(popup_9efad92703cd7919fb36cd7c4373aeed)
+        ;
+
+        
+    
+    
+            marker_909dc3d321648418d72970684246c39c.bindTooltip(
+                `<div>
+                     ORD-001 | VEH-3 Stop #4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_909dc3d321648418d72970684246c39c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_909dc3d321648418d72970684246c39c.setIcon(div_icon_f85728abb5c05ef56057f72d14861d0c);
+            
+    
+            var circle_marker_102e6825fd1cc9e143f8a99b7aeb4355 = L.circleMarker(
+                [13.0075, 77.6959],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_2f19326187fda54db2da94f5acce2fda = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_85bbb9744ccc9200dc20cb122e7b77db = $(`<div id="html_85bbb9744ccc9200dc20cb122e7b77db" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-019</strong><br>Vehicle: VEH-3 (Stop #5)<br>Package Demand: 14<br>Priority: Medium<br>Coordinates: (13.0075, 77.6959)</div>`)[0];
+                popup_2f19326187fda54db2da94f5acce2fda.setContent(html_85bbb9744ccc9200dc20cb122e7b77db);
+            
+        
+
+        circle_marker_102e6825fd1cc9e143f8a99b7aeb4355.bindPopup(popup_2f19326187fda54db2da94f5acce2fda)
+        ;
+
+        
+    
+    
+            circle_marker_102e6825fd1cc9e143f8a99b7aeb4355.bindTooltip(
+                `<div>
+                     ORD-019 | VEH-3 Stop #5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2be1d4f21d9f911cd06dca35d3b289a0 = L.marker(
+                [13.0075, 77.6959],
+                {
+}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+            var div_icon_da4dd8f46bba95e2586c01f6c97599fe = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#2ca02c;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e5\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_8b8fe4a99360cf94b69fb5bce4946621 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5071cb862ab0f267a00b4f5dcd978167 = $(`<div id="html_5071cb862ab0f267a00b4f5dcd978167" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-019</strong><br>Vehicle: VEH-3 (Stop #5)<br>Package Demand: 14<br>Priority: Medium<br>Coordinates: (13.0075, 77.6959)</div>`)[0];
+                popup_8b8fe4a99360cf94b69fb5bce4946621.setContent(html_5071cb862ab0f267a00b4f5dcd978167);
+            
+        
+
+        marker_2be1d4f21d9f911cd06dca35d3b289a0.bindPopup(popup_8b8fe4a99360cf94b69fb5bce4946621)
+        ;
+
+        
+    
+    
+            marker_2be1d4f21d9f911cd06dca35d3b289a0.bindTooltip(
+                `<div>
+                     ORD-019 | VEH-3 Stop #5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2be1d4f21d9f911cd06dca35d3b289a0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2be1d4f21d9f911cd06dca35d3b289a0.setIcon(div_icon_da4dd8f46bba95e2586c01f6c97599fe);
+            
+    
+            var circle_marker_2971b5fc1c1149edcee0675f72e1aa45 = L.circleMarker(
+                [12.9698, 77.75],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_8bc3630f03a40868dee52f9705eb05e6 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_683b140309ca6f5088d610951872ec84 = $(`<div id="html_683b140309ca6f5088d610951872ec84" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-007</strong><br>Vehicle: VEH-3 (Stop #6)<br>Package Demand: 22<br>Priority: High<br>Coordinates: (12.9698, 77.7500)</div>`)[0];
+                popup_8bc3630f03a40868dee52f9705eb05e6.setContent(html_683b140309ca6f5088d610951872ec84);
+            
+        
+
+        circle_marker_2971b5fc1c1149edcee0675f72e1aa45.bindPopup(popup_8bc3630f03a40868dee52f9705eb05e6)
+        ;
+
+        
+    
+    
+            circle_marker_2971b5fc1c1149edcee0675f72e1aa45.bindTooltip(
+                `<div>
+                     ORD-007 | VEH-3 Stop #6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_705748034dea13a7eb2acfbcb85d4f0b = L.marker(
+                [12.9698, 77.75],
+                {
+}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+            var div_icon_9e1ac6abf0a15dfa7f5b8f295220294f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#2ca02c;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e6\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_94ddbb117532918211773d54f68c0d2b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_81b411b692dd974a2a73343c3993d468 = $(`<div id="html_81b411b692dd974a2a73343c3993d468" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-007</strong><br>Vehicle: VEH-3 (Stop #6)<br>Package Demand: 22<br>Priority: High<br>Coordinates: (12.9698, 77.7500)</div>`)[0];
+                popup_94ddbb117532918211773d54f68c0d2b.setContent(html_81b411b692dd974a2a73343c3993d468);
+            
+        
+
+        marker_705748034dea13a7eb2acfbcb85d4f0b.bindPopup(popup_94ddbb117532918211773d54f68c0d2b)
+        ;
+
+        
+    
+    
+            marker_705748034dea13a7eb2acfbcb85d4f0b.bindTooltip(
+                `<div>
+                     ORD-007 | VEH-3 Stop #6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_705748034dea13a7eb2acfbcb85d4f0b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_705748034dea13a7eb2acfbcb85d4f0b.setIcon(div_icon_9e1ac6abf0a15dfa7f5b8f295220294f);
+            
+    
+            var circle_marker_9ed140566d4b48649bbf0f7aa51cdfef = L.circleMarker(
+                [12.9591, 77.6974],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+        var popup_c3061026d3174c88f4f8b93792ddb9b9 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e5ed57e214176afc9cf0882ef54a461a = $(`<div id="html_e5ed57e214176afc9cf0882ef54a461a" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-008</strong><br>Vehicle: VEH-3 (Stop #7)<br>Package Demand: 16<br>Priority: Medium<br>Coordinates: (12.9591, 77.6974)</div>`)[0];
+                popup_c3061026d3174c88f4f8b93792ddb9b9.setContent(html_e5ed57e214176afc9cf0882ef54a461a);
+            
+        
+
+        circle_marker_9ed140566d4b48649bbf0f7aa51cdfef.bindPopup(popup_c3061026d3174c88f4f8b93792ddb9b9)
+        ;
+
+        
+    
+    
+            circle_marker_9ed140566d4b48649bbf0f7aa51cdfef.bindTooltip(
+                `<div>
+                     ORD-008 | VEH-3 Stop #7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d0efb905437d7172acd0a9200ae27c10 = L.marker(
+                [12.9591, 77.6974],
+                {
+}
+            ).addTo(feature_group_8b31c3c9090191b759670b71f8dbb22f);
+        
+    
+            var div_icon_cc25dcdf6b19f76cd5a6b11c1da1b466 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#2ca02c;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e7\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_fad866586ea8717e8b29ae1d6d6e8c39 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_c333280c74efee33cd77f56363b2e80c = $(`<div id="html_c333280c74efee33cd77f56363b2e80c" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-008</strong><br>Vehicle: VEH-3 (Stop #7)<br>Package Demand: 16<br>Priority: Medium<br>Coordinates: (12.9591, 77.6974)</div>`)[0];
+                popup_fad866586ea8717e8b29ae1d6d6e8c39.setContent(html_c333280c74efee33cd77f56363b2e80c);
+            
+        
+
+        marker_d0efb905437d7172acd0a9200ae27c10.bindPopup(popup_fad866586ea8717e8b29ae1d6d6e8c39)
+        ;
+
+        
+    
+    
+            marker_d0efb905437d7172acd0a9200ae27c10.bindTooltip(
+                `<div>
+                     ORD-008 | VEH-3 Stop #7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d0efb905437d7172acd0a9200ae27c10.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d0efb905437d7172acd0a9200ae27c10.setIcon(div_icon_cc25dcdf6b19f76cd5a6b11c1da1b466);
+            
+    
+            feature_group_8b31c3c9090191b759670b71f8dbb22f.addTo(map_11b5cb7fd955e394775b14b0616a921a);
+        
+    
+            var feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_fab6e33eaf008405f1c1022aaccf1843 = L.polyline(
+                [[12.9351935, 77.6244905], [12.9351655, 77.6244566], [12.9352418, 77.624374], [12.9352712, 77.6244108], [12.9361127, 77.6254105], [12.9364402, 77.6251252], [12.9367136, 77.6249039], [12.9371854, 77.6245262], [12.9373679, 77.6243653], [12.937575, 77.6241826], [12.9376443, 77.6241215], [12.9379837, 77.6238238], [12.9375973, 77.6234995], [12.9376296, 77.6234638], [12.9380727, 77.6230362], [12.9381968, 77.6229195], [12.9389476, 77.6222253], [12.9392817, 77.6218499], [12.9391113, 77.6216991], [12.939443, 77.6213505], [12.9397294, 77.6210181], [12.9400233, 77.6207688], [12.940256, 77.6205151], [12.9403921, 77.6203772], [12.9404384, 77.6203294], [12.9404677, 77.6202872], [12.9405036, 77.6202313], [12.9405304, 77.6201824], [12.9406639, 77.6199315], [12.940746, 77.6197772], [12.9409076, 77.6194783], [12.9405547, 77.6192422], [12.9409456, 77.6184401], [12.9410579, 77.6180029], [12.9410866, 77.6177675], [12.9410866, 77.6176177], [12.9410817, 77.6173147], [12.9413792, 77.6173382], [12.941714, 77.6173602], [12.9421919, 77.6174083], [12.9423665, 77.6174289], [12.9424411, 77.6174347], [12.9426512, 77.6174511], [12.9427261, 77.6174579], [12.943012, 77.6174891], [12.9434399, 77.6175276], [12.9435737, 77.6175476], [12.9436066, 77.6174644], [12.943773, 77.6172093], [12.9438136, 77.6171542], [12.9439296, 77.6169598], [12.9439479, 77.6169293], [12.9440202, 77.6167694], [12.9441315, 77.616562], [12.9438638, 77.616253], [12.9437213, 77.6161192], [12.9437216, 77.6158839], [12.942339, 77.6159201], [12.9417977, 77.6159354], [12.9417083, 77.6158852], [12.9415303, 77.615812], [12.9414509, 77.61576], [12.9412111, 77.6156033], [12.9408059, 77.6153385], [12.9404593, 77.6157466], [12.9402809, 77.6156819], [12.9401669, 77.6158972], [12.9410641, 77.616204], [12.9411452, 77.6162101], [12.9411192, 77.616554], [12.9407688, 77.6164676], [12.9407612, 77.6166993], [12.9407518, 77.6169827], [12.940381, 77.6168546], [12.9400926, 77.616755], [12.9397413, 77.6181071], [12.9394558, 77.6180511], [12.9393434, 77.6184436], [12.9392471, 77.6187416], [12.9391285, 77.6192006], [12.9391224, 77.6192271], [12.9390917, 77.6192822], [12.9386577, 77.6190283], [12.9377707, 77.6186529], [12.9377464, 77.6186891], [12.937619, 77.6188933], [12.9374499, 77.619167], [12.9372169, 77.6195633], [12.9370162, 77.6198832], [12.9368678, 77.620119], [12.9367451, 77.6203267], [12.9365638, 77.620623], [12.9363405, 77.6209764], [12.9360656, 77.6214105], [12.9359579, 77.6215914], [12.9357389, 77.6219474], [12.9357937, 77.6219913], [12.9361069, 77.6222582], [12.9360917, 77.6222825], [12.9359004, 77.62259], [12.9356987, 77.622914], [12.9355576, 77.6231521], [12.9352343, 77.6236984], [12.9350028, 77.6240195], [12.9349653, 77.6240716], [12.935187, 77.6243121], [12.9352418, 77.624374], [12.9352712, 77.6244108], [12.9351935, 77.6244905]],
+                {"bubblingMouseEvents": true, "color": "#9467bd", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9467bd", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4.5}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_c2c7d76e1a166b742775e775f15391fe = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ae0951e12b3b605a7efe12988ab8e0ff = $(`<div id="html_ae0951e12b3b605a7efe12988ab8e0ff" style="width: 100.0%; height: 100.0%;"><strong>VEH-4</strong><br>Distance: 3.88 km<br>Load: 94 / 100<br>Sequence: DEPOT-BLR-01 -&gt; ORD-018 -&gt; ORD-011 -&gt; ORD-012 -&gt; ORD-002 -&gt; ORD-017 -&gt; ORD-013 -&gt; ORD-014 -&gt; DEPOT-BLR-01</div>`)[0];
+                popup_c2c7d76e1a166b742775e775f15391fe.setContent(html_ae0951e12b3b605a7efe12988ab8e0ff);
+            
+        
+
+        poly_line_fab6e33eaf008405f1c1022aaccf1843.bindPopup(popup_c2c7d76e1a166b742775e775f15391fe)
+        ;
+
+        
+    
+    
+            poly_line_fab6e33eaf008405f1c1022aaccf1843.bindTooltip(
+                `<div>
+                     VEH-4 | 3.88 km | 7 stops
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34738c7e1224fbc73af25ad2cad5b0c2 = L.circleMarker(
+                [13.1007, 77.5963],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_735aecbbfe823d500b66f940084d0c6b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_78e81f351d0e1ff8b56045aa399098dd = $(`<div id="html_78e81f351d0e1ff8b56045aa399098dd" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-018</strong><br>Vehicle: VEH-4 (Stop #1)<br>Package Demand: 19<br>Priority: Low<br>Coordinates: (13.1007, 77.5963)</div>`)[0];
+                popup_735aecbbfe823d500b66f940084d0c6b.setContent(html_78e81f351d0e1ff8b56045aa399098dd);
+            
+        
+
+        circle_marker_34738c7e1224fbc73af25ad2cad5b0c2.bindPopup(popup_735aecbbfe823d500b66f940084d0c6b)
+        ;
+
+        
+    
+    
+            circle_marker_34738c7e1224fbc73af25ad2cad5b0c2.bindTooltip(
+                `<div>
+                     ORD-018 | VEH-4 Stop #1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_226db292a468e465c96217677018010f = L.marker(
+                [13.1007, 77.5963],
+                {
+}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+            var div_icon_2b99a28b7006156145f092068aa2a2df = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#9467bd;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e1\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_ad6831c1c10e192e9653d7ff98bb3438 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_58156bcff283dd1a467cacd8616ed1e4 = $(`<div id="html_58156bcff283dd1a467cacd8616ed1e4" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-018</strong><br>Vehicle: VEH-4 (Stop #1)<br>Package Demand: 19<br>Priority: Low<br>Coordinates: (13.1007, 77.5963)</div>`)[0];
+                popup_ad6831c1c10e192e9653d7ff98bb3438.setContent(html_58156bcff283dd1a467cacd8616ed1e4);
+            
+        
+
+        marker_226db292a468e465c96217677018010f.bindPopup(popup_ad6831c1c10e192e9653d7ff98bb3438)
+        ;
+
+        
+    
+    
+            marker_226db292a468e465c96217677018010f.bindTooltip(
+                `<div>
+                     ORD-018 | VEH-4 Stop #1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_226db292a468e465c96217677018010f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_226db292a468e465c96217677018010f.setIcon(div_icon_2b99a28b7006156145f092068aa2a2df);
+            
+    
+            var circle_marker_9bb30052bf1339b47a939472117b6bb9 = L.circleMarker(
+                [12.9857, 77.6057],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_9d8d52a74f0656db9e7c7366837f5f6f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_ac00c41a3ac37e893261ed35ec121ecd = $(`<div id="html_ac00c41a3ac37e893261ed35ec121ecd" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-011</strong><br>Vehicle: VEH-4 (Stop #2)<br>Package Demand: 7<br>Priority: Medium<br>Coordinates: (12.9857, 77.6057)</div>`)[0];
+                popup_9d8d52a74f0656db9e7c7366837f5f6f.setContent(html_ac00c41a3ac37e893261ed35ec121ecd);
+            
+        
+
+        circle_marker_9bb30052bf1339b47a939472117b6bb9.bindPopup(popup_9d8d52a74f0656db9e7c7366837f5f6f)
+        ;
+
+        
+    
+    
+            circle_marker_9bb30052bf1339b47a939472117b6bb9.bindTooltip(
+                `<div>
+                     ORD-011 | VEH-4 Stop #2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e81ff719ccf4f4089ceae5d20da08919 = L.marker(
+                [12.9857, 77.6057],
+                {
+}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+            var div_icon_4d8a0413cd38bf97b1eacbb9e81238f0 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#9467bd;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e2\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_10d7238824b3450b83ba60d582fd1307 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_daa2971c52d8dfe3424bf286b7efbf32 = $(`<div id="html_daa2971c52d8dfe3424bf286b7efbf32" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-011</strong><br>Vehicle: VEH-4 (Stop #2)<br>Package Demand: 7<br>Priority: Medium<br>Coordinates: (12.9857, 77.6057)</div>`)[0];
+                popup_10d7238824b3450b83ba60d582fd1307.setContent(html_daa2971c52d8dfe3424bf286b7efbf32);
+            
+        
+
+        marker_e81ff719ccf4f4089ceae5d20da08919.bindPopup(popup_10d7238824b3450b83ba60d582fd1307)
+        ;
+
+        
+    
+    
+            marker_e81ff719ccf4f4089ceae5d20da08919.bindTooltip(
+                `<div>
+                     ORD-011 | VEH-4 Stop #2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e81ff719ccf4f4089ceae5d20da08919.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e81ff719ccf4f4089ceae5d20da08919.setIcon(div_icon_4d8a0413cd38bf97b1eacbb9e81238f0);
+            
+    
+            var circle_marker_45155fd8bc6f66c08f79b9d95bb82ada = L.circleMarker(
+                [13.0031, 77.5643],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_b9bba562fcf0b89f2d4c7284518a3d67 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b31e2c420b8caf18ec8a99d0544aa1a3 = $(`<div id="html_b31e2c420b8caf18ec8a99d0544aa1a3" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-012</strong><br>Vehicle: VEH-4 (Stop #3)<br>Package Demand: 20<br>Priority: High<br>Coordinates: (13.0031, 77.5643)</div>`)[0];
+                popup_b9bba562fcf0b89f2d4c7284518a3d67.setContent(html_b31e2c420b8caf18ec8a99d0544aa1a3);
+            
+        
+
+        circle_marker_45155fd8bc6f66c08f79b9d95bb82ada.bindPopup(popup_b9bba562fcf0b89f2d4c7284518a3d67)
+        ;
+
+        
+    
+    
+            circle_marker_45155fd8bc6f66c08f79b9d95bb82ada.bindTooltip(
+                `<div>
+                     ORD-012 | VEH-4 Stop #3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d2c0b5ab76f2cb7e2ca9fc3e1b336ef5 = L.marker(
+                [13.0031, 77.5643],
+                {
+}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+            var div_icon_3f7462e349ce79e6199adc0be132cf17 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#9467bd;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e3\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_58911f360f094e65242c7ab35fee3cf7 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_9309010235c7c750cc99dabe43ba6597 = $(`<div id="html_9309010235c7c750cc99dabe43ba6597" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-012</strong><br>Vehicle: VEH-4 (Stop #3)<br>Package Demand: 20<br>Priority: High<br>Coordinates: (13.0031, 77.5643)</div>`)[0];
+                popup_58911f360f094e65242c7ab35fee3cf7.setContent(html_9309010235c7c750cc99dabe43ba6597);
+            
+        
+
+        marker_d2c0b5ab76f2cb7e2ca9fc3e1b336ef5.bindPopup(popup_58911f360f094e65242c7ab35fee3cf7)
+        ;
+
+        
+    
+    
+            marker_d2c0b5ab76f2cb7e2ca9fc3e1b336ef5.bindTooltip(
+                `<div>
+                     ORD-012 | VEH-4 Stop #3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d2c0b5ab76f2cb7e2ca9fc3e1b336ef5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d2c0b5ab76f2cb7e2ca9fc3e1b336ef5.setIcon(div_icon_3f7462e349ce79e6199adc0be132cf17);
+            
+    
+            var circle_marker_790f8d65b2ecef9340c56bab3b0ebecd = L.circleMarker(
+                [12.9756, 77.6066],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_6ccf204d6ebb2df89503d419d8b171d3 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_84444819b15dd469403a9e180cd69914 = $(`<div id="html_84444819b15dd469403a9e180cd69914" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-002</strong><br>Vehicle: VEH-4 (Stop #4)<br>Package Demand: 8<br>Priority: High<br>Coordinates: (12.9756, 77.6066)</div>`)[0];
+                popup_6ccf204d6ebb2df89503d419d8b171d3.setContent(html_84444819b15dd469403a9e180cd69914);
+            
+        
+
+        circle_marker_790f8d65b2ecef9340c56bab3b0ebecd.bindPopup(popup_6ccf204d6ebb2df89503d419d8b171d3)
+        ;
+
+        
+    
+    
+            circle_marker_790f8d65b2ecef9340c56bab3b0ebecd.bindTooltip(
+                `<div>
+                     ORD-002 | VEH-4 Stop #4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_208fc98edf21278adebe3727a7c6f9ac = L.marker(
+                [12.9756, 77.6066],
+                {
+}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+            var div_icon_dd5f1507bed4583fddf14072556b1109 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#9467bd;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e4\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_00c4ab15bb97c8fcbb687a6b97157b1a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_890de45fddaee7e3be7022a6ba29f885 = $(`<div id="html_890de45fddaee7e3be7022a6ba29f885" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-002</strong><br>Vehicle: VEH-4 (Stop #4)<br>Package Demand: 8<br>Priority: High<br>Coordinates: (12.9756, 77.6066)</div>`)[0];
+                popup_00c4ab15bb97c8fcbb687a6b97157b1a.setContent(html_890de45fddaee7e3be7022a6ba29f885);
+            
+        
+
+        marker_208fc98edf21278adebe3727a7c6f9ac.bindPopup(popup_00c4ab15bb97c8fcbb687a6b97157b1a)
+        ;
+
+        
+    
+    
+            marker_208fc98edf21278adebe3727a7c6f9ac.bindTooltip(
+                `<div>
+                     ORD-002 | VEH-4 Stop #4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_208fc98edf21278adebe3727a7c6f9ac.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_208fc98edf21278adebe3727a7c6f9ac.setIcon(div_icon_dd5f1507bed4583fddf14072556b1109);
+            
+    
+            var circle_marker_0bf6732e633ba870f4f26e8b32a0accb = L.circleMarker(
+                [13.0358, 77.597],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_134a218b03c547a22dfa4a4c9bbcfcef = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b51c472763aca23f84f07521feb42af9 = $(`<div id="html_b51c472763aca23f84f07521feb42af9" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-017</strong><br>Vehicle: VEH-4 (Stop #5)<br>Package Demand: 17<br>Priority: Medium<br>Coordinates: (13.0358, 77.5970)</div>`)[0];
+                popup_134a218b03c547a22dfa4a4c9bbcfcef.setContent(html_b51c472763aca23f84f07521feb42af9);
+            
+        
+
+        circle_marker_0bf6732e633ba870f4f26e8b32a0accb.bindPopup(popup_134a218b03c547a22dfa4a4c9bbcfcef)
+        ;
+
+        
+    
+    
+            circle_marker_0bf6732e633ba870f4f26e8b32a0accb.bindTooltip(
+                `<div>
+                     ORD-017 | VEH-4 Stop #5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e928ba2b7be467a7facf88bc2557c18d = L.marker(
+                [13.0358, 77.597],
+                {
+}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+            var div_icon_2d6b2306a73f5e3ed37b71b437bdbd02 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#9467bd;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e5\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_fc4932a60b40175842dbbb60a2e12ec0 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_ddf9791a7d6959c53478ac116d142719 = $(`<div id="html_ddf9791a7d6959c53478ac116d142719" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-017</strong><br>Vehicle: VEH-4 (Stop #5)<br>Package Demand: 17<br>Priority: Medium<br>Coordinates: (13.0358, 77.5970)</div>`)[0];
+                popup_fc4932a60b40175842dbbb60a2e12ec0.setContent(html_ddf9791a7d6959c53478ac116d142719);
+            
+        
+
+        marker_e928ba2b7be467a7facf88bc2557c18d.bindPopup(popup_fc4932a60b40175842dbbb60a2e12ec0)
+        ;
+
+        
+    
+    
+            marker_e928ba2b7be467a7facf88bc2557c18d.bindTooltip(
+                `<div>
+                     ORD-017 | VEH-4 Stop #5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e928ba2b7be467a7facf88bc2557c18d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e928ba2b7be467a7facf88bc2557c18d.setIcon(div_icon_2d6b2306a73f5e3ed37b71b437bdbd02);
+            
+    
+            var circle_marker_9b0b27e2b2f1781e4d16d680f514bbcd = L.circleMarker(
+                [12.9982, 77.553],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_13f62288a32153ca7dc96d24b605433a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_abdce6709170996e752b04dfbcb79bcc = $(`<div id="html_abdce6709170996e752b04dfbcb79bcc" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-013</strong><br>Vehicle: VEH-4 (Stop #6)<br>Package Demand: 13<br>Priority: Low<br>Coordinates: (12.9982, 77.5530)</div>`)[0];
+                popup_13f62288a32153ca7dc96d24b605433a.setContent(html_abdce6709170996e752b04dfbcb79bcc);
+            
+        
+
+        circle_marker_9b0b27e2b2f1781e4d16d680f514bbcd.bindPopup(popup_13f62288a32153ca7dc96d24b605433a)
+        ;
+
+        
+    
+    
+            circle_marker_9b0b27e2b2f1781e4d16d680f514bbcd.bindTooltip(
+                `<div>
+                     ORD-013 | VEH-4 Stop #6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_620bfd28e4d690e45cb59f6c82542b49 = L.marker(
+                [12.9982, 77.553],
+                {
+}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+            var div_icon_ac182b4dc9511d33ceda56af53f802cb = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#9467bd;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e6\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_25d7a5f78539a023a2e22ce6b18f83dd = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_2865d24dd9906d0421bad6ea9845b8b2 = $(`<div id="html_2865d24dd9906d0421bad6ea9845b8b2" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-013</strong><br>Vehicle: VEH-4 (Stop #6)<br>Package Demand: 13<br>Priority: Low<br>Coordinates: (12.9982, 77.5530)</div>`)[0];
+                popup_25d7a5f78539a023a2e22ce6b18f83dd.setContent(html_2865d24dd9906d0421bad6ea9845b8b2);
+            
+        
+
+        marker_620bfd28e4d690e45cb59f6c82542b49.bindPopup(popup_25d7a5f78539a023a2e22ce6b18f83dd)
+        ;
+
+        
+    
+    
+            marker_620bfd28e4d690e45cb59f6c82542b49.bindTooltip(
+                `<div>
+                     ORD-013 | VEH-4 Stop #6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_620bfd28e4d690e45cb59f6c82542b49.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_620bfd28e4d690e45cb59f6c82542b49.setIcon(div_icon_ac182b4dc9511d33ceda56af53f802cb);
+            
+    
+            var circle_marker_5f4ee9d6a0e7d8f52f21eeb0a4553a61 = L.circleMarker(
+                [12.9406, 77.5738],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+        var popup_daa11cac84bd5f234d169265b8284911 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3a2191e5f5ffcc9b6f8396470cc7398b = $(`<div id="html_3a2191e5f5ffcc9b6f8396470cc7398b" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-014</strong><br>Vehicle: VEH-4 (Stop #7)<br>Package Demand: 10<br>Priority: Medium<br>Coordinates: (12.9406, 77.5738)</div>`)[0];
+                popup_daa11cac84bd5f234d169265b8284911.setContent(html_3a2191e5f5ffcc9b6f8396470cc7398b);
+            
+        
+
+        circle_marker_5f4ee9d6a0e7d8f52f21eeb0a4553a61.bindPopup(popup_daa11cac84bd5f234d169265b8284911)
+        ;
+
+        
+    
+    
+            circle_marker_5f4ee9d6a0e7d8f52f21eeb0a4553a61.bindTooltip(
+                `<div>
+                     ORD-014 | VEH-4 Stop #7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6386dcbaa304d137adce75edc985feb3 = L.marker(
+                [12.9406, 77.5738],
+                {
+}
+            ).addTo(feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e);
+        
+    
+            var div_icon_bdf34cc8d4782fbbb4bb3e6fd31e58f9 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;font-weight:700;color:#fff;background:#9467bd;border:1px solid #fff;border-radius:10px;padding:1px 5px;text-align:center;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);\"\u003e7\u003c/div\u003e",
+  "iconSize": [22, 18],
+  "iconAnchor": [11, 9],
+  "className": "empty",
+});
+        
+    
+        var popup_797a012f399dda40c9039955a6669199 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_20b58e74d737c7199587be59db3f49a0 = $(`<div id="html_20b58e74d737c7199587be59db3f49a0" style="width: 100.0%; height: 100.0%;"><strong>Order ID: ORD-014</strong><br>Vehicle: VEH-4 (Stop #7)<br>Package Demand: 10<br>Priority: Medium<br>Coordinates: (12.9406, 77.5738)</div>`)[0];
+                popup_797a012f399dda40c9039955a6669199.setContent(html_20b58e74d737c7199587be59db3f49a0);
+            
+        
+
+        marker_6386dcbaa304d137adce75edc985feb3.bindPopup(popup_797a012f399dda40c9039955a6669199)
+        ;
+
+        
+    
+    
+            marker_6386dcbaa304d137adce75edc985feb3.bindTooltip(
+                `<div>
+                     ORD-014 | VEH-4 Stop #7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6386dcbaa304d137adce75edc985feb3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6386dcbaa304d137adce75edc985feb3.setIcon(div_icon_bdf34cc8d4782fbbb4bb3e6fd31e58f9);
+            
+    
+            feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e.addTo(map_11b5cb7fd955e394775b14b0616a921a);
+        
+    
+            map_11b5cb7fd955e394775b14b0616a921a.fitBounds(
+                [[12.8452, 77.5468], [13.1007, 77.75]],
+                {"padding": [30, 30]}
+            );
+        
+    
+            var layer_control_0f8b562225bfcf6f696f8974f5d60105_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_8c91ccdd8314e0afeb1b599605307cab,
+                },
+                overlays :  {
+                    "Depot (DEPOT-BLR-01)" : feature_group_e9e6bbac87b052e372edbab061dddeb9,
+                    "VEH-2: 4.53 km (6 stops)" : feature_group_6063c0cb294ba948a41e6a5803e5dff0,
+                    "VEH-3: 6.37 km (7 stops)" : feature_group_8b31c3c9090191b759670b71f8dbb22f,
+                    "VEH-4: 3.88 km (7 stops)" : feature_group_20769ff3a25fbd7fb4fdd2c1b95ee87e,
+                },
+            };
+            let layer_control_0f8b562225bfcf6f696f8974f5d60105 = L.control.layers(
+                layer_control_0f8b562225bfcf6f696f8974f5d60105_layers.base_layers,
+                layer_control_0f8b562225bfcf6f696f8974f5d60105_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_11b5cb7fd955e394775b14b0616a921a);
+
+        
+</script>
+</html>
