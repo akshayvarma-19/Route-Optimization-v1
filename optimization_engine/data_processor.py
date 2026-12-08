@@ -38,12 +38,21 @@ PRIORITY_WEIGHT_MAP: Dict[str, int] = {
 }
 _CANONICAL_PRIORITIES: Dict[str, str] = {k.lower(): k for k in PRIORITY_WEIGHT_MAP}
 
-# Default depot and fleet parameters (kept separate from delivery orders).
+# Approximate geographical bounding box for Indian territory.
+INDIA_BOUNDS: Dict[str, float] = {
+    "north": 35.7,
+    "south": 6.5,
+    "east": 97.4,
+    "west": 68.1,
+}
+
+# Neutral central-India fallback (Zero Mile Center, Nagpur) used only when
+# `load_depot_location()` is called with no arguments or orders.
 DEFAULT_DEPOT_CONFIG: Dict[str, Any] = {
-    "depot_id": "DEPOT-BLR-01",
-    "name": "Bengaluru Central Fulfillment Hub (Koramangala)",
-    "latitude": 12.9352,
-    "longitude": 77.6245,
+    "depot_id": "DEPOT-IN-01",
+    "name": "India Central Fulfillment Hub",
+    "latitude": 21.1458,
+    "longitude": 79.0882,
 }
 
 DEFAULT_FLEET_CONFIG: Dict[str, Any] = {
@@ -114,6 +123,7 @@ def _normalize_column_names(df: pd.DataFrame) -> pd.DataFrame:
 def validate_orders(
     df: pd.DataFrame,
     drop_invalid: bool = True,
+    enforce_india_bounds: bool = True,
 ) -> pd.DataFrame:
     """Validate delivery order schema and per-record constraints.
 
@@ -122,7 +132,9 @@ def validate_orders(
           (or `demand`), and `delivery_priority` (or `priority`).
         - Missing / null / blank values in any required column.
         - Duplicate `order_id` values.
-        - Geographic bounds: latitude in [-90, 90] and longitude in [-180, 180].
+        - Geographic bounds: valid Earth coordinates and within India territory
+          bounds (lat in [6.5, 35.7], lon in [68.1, 97.4]) when
+          `enforce_india_bounds=True`.
         - Positive numeric package demand (> 0).
         - Valid delivery priority values (`High`, `Medium`, `Low`, case-insensitive).
 
@@ -131,6 +143,8 @@ def validate_orders(
         drop_invalid: If True, removes invalid rows (emitting warnings) and returns
             the remaining clean DataFrame unless zero valid rows remain. If False,
             raises `DataValidationError` whenever any invalid row is found.
+        enforce_india_bounds: If True, validates all coordinates against
+            `INDIA_BOUNDS` (South=6.5, North=35.7, West=68.1, East=97.4).
 
     Returns:
         Clean Pandas DataFrame containing validated delivery orders (without depot
@@ -195,6 +209,30 @@ def validate_orders(
         _add_error(idx, f"invalid 'latitude' ({lat_num.loc[idx]}): must be in [-90, 90]")
     for idx in working.index[invalid_lon_bounds]:
         _add_error(idx, f"invalid 'longitude' ({lon_num.loc[idx]}): must be in [-180, 180]")
+
+    if enforce_india_bounds:
+        outside_india_lat = (
+            (~lat_missing_or_nan)
+            & (~invalid_lat_bounds)
+            & ((lat_num < INDIA_BOUNDS["south"]) | (lat_num > INDIA_BOUNDS["north"]))
+        )
+        outside_india_lon = (
+            (~lon_missing_or_nan)
+            & (~invalid_lon_bounds)
+            & ((lon_num < INDIA_BOUNDS["west"]) | (lon_num > INDIA_BOUNDS["east"]))
+        )
+        for idx in working.index[outside_india_lat]:
+            _add_error(
+                idx,
+                f"invalid 'latitude' ({lat_num.loc[idx]}): outside India territory "
+                f"bounds [{INDIA_BOUNDS['south']}, {INDIA_BOUNDS['north']}]",
+            )
+        for idx in working.index[outside_india_lon]:
+            _add_error(
+                idx,
+                f"invalid 'longitude' ({lon_num.loc[idx]}): outside India territory "
+                f"bounds [{INDIA_BOUNDS['west']}, {INDIA_BOUNDS['east']}]",
+            )
 
     # 3. Validate package_demand: numeric, finite, and strictly positive (> 0).
     demand_num = pd.to_numeric(working["package_demand"], errors="coerce")
@@ -268,15 +306,87 @@ def validate_orders(
 def load_and_validate_orders(
     csv_path: Union[str, Path],
     drop_invalid: bool = True,
+    enforce_india_bounds: bool = True,
 ) -> pd.DataFrame:
     """Convenience wrapper to read and validate delivery orders from a CSV file."""
     raw_df = load_orders(csv_path)
-    return validate_orders(raw_df, drop_invalid=drop_invalid)
+    return validate_orders(
+        raw_df,
+        drop_invalid=drop_invalid,
+        enforce_india_bounds=enforce_india_bounds,
+    )
+
+
+def validate_india_coordinates(
+    latitude: float,
+    longitude: float,
+    label: str = "coordinate",
+    enforce_india_bounds: bool = True,
+) -> Tuple[float, float]:
+    """Validate that a `(latitude, longitude)` pair is finite and within bounds."""
+    try:
+        lat = float(latitude)
+        lon = float(longitude)
+    except (TypeError, ValueError) as exc:
+        raise DataValidationError(
+            f"Invalid {label}: 'latitude' and 'longitude' must be numeric."
+        ) from exc
+
+    if not (np.isfinite(lat) and np.isfinite(lon)):
+        raise DataValidationError(
+            f"Invalid {label}: 'latitude' and 'longitude' must be finite."
+        )
+    if not (-90.0 <= lat <= 90.0):
+        raise DataValidationError(f"Invalid {label} latitude ({lat}): must be in [-90, 90].")
+    if not (-180.0 <= lon <= 180.0):
+        raise DataValidationError(f"Invalid {label} longitude ({lon}): must be in [-180, 180].")
+
+    if enforce_india_bounds:
+        if not (INDIA_BOUNDS["south"] <= lat <= INDIA_BOUNDS["north"]):
+            raise DataValidationError(
+                f"Invalid {label} latitude ({lat}): outside India territory bounds "
+                f"[{INDIA_BOUNDS['south']}, {INDIA_BOUNDS['north']}]."
+            )
+        if not (INDIA_BOUNDS["west"] <= lon <= INDIA_BOUNDS["east"]):
+            raise DataValidationError(
+                f"Invalid {label} longitude ({lon}): outside India territory bounds "
+                f"[{INDIA_BOUNDS['west']}, {INDIA_BOUNDS['east']}]."
+            )
+
+    return lat, lon
+
+
+def derive_depot_from_orders(
+    orders_df: pd.DataFrame,
+    depot_id: str = "DEPOT-01",
+    name: str = "Regional Central Fulfillment Hub",
+    enforce_india_bounds: bool = True,
+) -> Dict[str, Any]:
+    """Derive a central depot location from the geographic centroid of delivery orders."""
+    if orders_df.empty:
+        raise DataValidationError("Cannot derive depot coordinates from an empty DataFrame.")
+
+    mean_lat = round(float(orders_df["latitude"].mean()), 6)
+    mean_lon = round(float(orders_df["longitude"].mean()), 6)
+    lat, lon = validate_india_coordinates(
+        mean_lat,
+        mean_lon,
+        label="derived depot",
+        enforce_india_bounds=enforce_india_bounds,
+    )
+    return {
+        "depot_id": depot_id,
+        "name": name,
+        "latitude": lat,
+        "longitude": lon,
+    }
 
 
 def load_depot_location(
     depot_config: Optional[Dict[str, Any]] = None,
     config_path: Optional[Union[str, Path]] = None,
+    orders_df: Optional[pd.DataFrame] = None,
+    enforce_india_bounds: bool = True,
 ) -> Dict[str, Any]:
     """Load and validate depot coordinates separately from delivery orders.
 
@@ -284,35 +394,40 @@ def load_depot_location(
         depot_config: Optional dictionary with `latitude`, `longitude`, and metadata.
         config_path: Optional path to a JSON file containing a `depot` object
             or top-level depot fields.
+        orders_df: Optional validated orders DataFrame used to derive a central
+            centroid depot when neither `depot_config` nor `config_path` is supplied.
+        enforce_india_bounds: If True, ensures depot coordinates lie inside India's
+            geographical bounds (`INDIA_BOUNDS`).
 
     Returns:
         Validated depot dictionary with float `latitude` and `longitude`.
 
     Raises:
         FileNotFoundError: If `config_path` is provided but does not exist.
-        DataValidationError: If depot coordinates or fields are invalid.
+        DataValidationError: If depot coordinates are missing, invalid, or outside India.
     """
     if config_path is not None:
         raw_cfg = _read_json_config(Path(config_path))
         source = raw_cfg.get("depot", raw_cfg)
     elif depot_config is not None:
         source = dict(depot_config)
+    elif orders_df is not None:
+        return derive_depot_from_orders(
+            orders_df=orders_df,
+            enforce_india_bounds=enforce_india_bounds,
+        )
     else:
         source = dict(DEFAULT_DEPOT_CONFIG)
 
     if "latitude" not in source or "longitude" not in source:
         raise DataValidationError("Depot configuration must include 'latitude' and 'longitude'.")
 
-    try:
-        lat = float(source["latitude"])
-        lon = float(source["longitude"])
-    except (TypeError, ValueError) as exc:
-        raise DataValidationError("Depot 'latitude' and 'longitude' must be numeric.") from exc
-
-    if not (np.isfinite(lat) and -90.0 <= lat <= 90.0):
-        raise DataValidationError(f"Invalid depot latitude ({lat}): must be in [-90, 90].")
-    if not (np.isfinite(lon) and -180.0 <= lon <= 180.0):
-        raise DataValidationError(f"Invalid depot longitude ({lon}): must be in [-180, 180].")
+    lat, lon = validate_india_coordinates(
+        source["latitude"],
+        source["longitude"],
+        label="depot",
+        enforce_india_bounds=enforce_india_bounds,
+    )
 
     return {
         "depot_id": str(source.get("depot_id", "DEPOT-01")),
@@ -467,7 +582,7 @@ if __name__ == "__main__":
     sample_csv = repo_root / "optimization_engine" / "data" / "sample_orders.csv"
 
     clean_orders = load_and_validate_orders(sample_csv, drop_invalid=False)
-    depot = load_depot_location()
+    depot = load_depot_location(orders_df=clean_orders)
     fleet = load_fleet_parameters()
 
     print(f"Loaded {len(clean_orders)} valid delivery orders from {sample_csv}")

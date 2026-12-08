@@ -221,7 +221,6 @@ if __name__ == "__main__":
     from optimization_engine.dijkstra import dijkstra_shortest_path
     from optimization_engine.road_network import (
         DEFAULT_CACHE_DIR,
-        find_nearest_node,
         load_cached_graph,
     )
 
@@ -230,8 +229,9 @@ if __name__ == "__main__":
         print("No cached .graphml road network found in data/cache/.")
     else:
         road_graph = load_cached_graph(cached_files[0])
-        src_node = find_nearest_node(road_graph, 12.9352, 77.6245)
-        dst_node = find_nearest_node(road_graph, 12.9420, 77.6320)
+        nodes = list(road_graph.nodes)
+        src_node = nodes[0]
+        dst_node = nodes[len(nodes) // 2]
 
         d_res = dijkstra_shortest_path(road_graph, src_node, dst_node)
         a_res = astar_shortest_path(road_graph, src_node, dst_node)

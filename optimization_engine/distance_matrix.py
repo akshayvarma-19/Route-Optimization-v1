@@ -501,7 +501,7 @@ if __name__ == "__main__":
         print("No cached .graphml road network found in optimization_engine/data/cache/.")
     else:
         orders = load_and_validate_orders(sample_csv, drop_invalid=False)
-        depot = load_depot_location()
+        depot = load_depot_location(orders_df=orders)
         road_graph = load_cached_graph(cached_files[0])
 
         comparison = compare_distance_algorithms(

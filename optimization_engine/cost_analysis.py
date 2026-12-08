@@ -328,7 +328,7 @@ if __name__ == "__main__":
         REPO_ROOT / "optimization_engine" / "data" / "sample_orders.csv",
         drop_invalid=False,
     )
-    depot = load_depot_location()
+    depot = load_depot_location(orders_df=orders_df)
     fleet = load_fleet_parameters()
     _, demands_arr = prepare_locations_with_depot(orders_df, depot)
 

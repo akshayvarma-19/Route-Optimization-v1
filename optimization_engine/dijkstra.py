@@ -299,10 +299,9 @@ def dijkstra_all_pairs(
 
 
 if __name__ == "__main__":
-    # Smoke test on the locally cached Bengaluru Koramangala OSM road graph.
+    # Smoke test on any locally cached OSM road graph in data/cache/.
     from optimization_engine.road_network import (
         DEFAULT_CACHE_DIR,
-        find_nearest_node,
         load_cached_graph,
     )
 
@@ -311,8 +310,9 @@ if __name__ == "__main__":
         print("No cached .graphml road network found in data/cache/.")
     else:
         road_graph = load_cached_graph(cached_files[0])
-        src_node = find_nearest_node(road_graph, 12.9352, 77.6245)  # Koramangala depot
-        dst_node = find_nearest_node(road_graph, 12.9420, 77.6320)  # Nearby Koramangala stop
+        nodes = list(road_graph.nodes)
+        src_node = nodes[0]
+        dst_node = nodes[len(nodes) // 2]
         res = dijkstra_shortest_path(road_graph, src_node, dst_node)
         print(
             f"Dijkstra {src_node} -> {dst_node}: "

@@ -52,6 +52,8 @@ from optimization_engine.map_generator import generate_route_map
 from optimization_engine.optimizer import InfeasibleRoutingError, solve_cvrp
 from optimization_engine.road_network import (
     RoadNetworkError,
+    build_road_graph,
+    compute_bounding_box,
     download_road_network,
     get_graph_summary,
 )
@@ -64,24 +66,10 @@ DEFAULT_OUTPUT_DIR: Path = ENGINE_DIR / "outputs"
 
 # Configurable algorithm selection: "astar" or "dijkstra".
 DEFAULT_ALGORITHM: str = "astar"
+# Default geographical buffer (~1.6 km per side) added around depot + delivery stops.
+DEFAULT_BBOX_BUFFER_DEG: float = 0.015
 
-# Configurable OpenStreetMap region (matches pre-cached Koramangala GraphML when present).
-REGION_CONFIG: Dict[str, Any] = {
-    "mode": "point",
-    "center_point": (12.9352, 77.6245),
-    "dist_meters": 1000.0,
-    "network_type": "drive",
-}
-
-# Sample depot located centrally in Koramangala, Bengaluru, India.
-DEPOT_CONFIG: Dict[str, Any] = {
-    "depot_id": "DEPOT-BLR-01",
-    "name": "Bengaluru Central Fulfillment Hub (Koramangala)",
-    "latitude": 12.9352,
-    "longitude": 77.6245,
-}
-
-# Sample fleet configuration for Capacitated Vehicle Routing (CVRP).
+# Default fleet configuration for Capacitated Vehicle Routing (CVRP).
 FLEET_CONFIG: Dict[str, Any] = {
     "num_vehicles": 4,
     "vehicle_capacity": 100,
@@ -167,11 +155,15 @@ def run_pipeline(
     random_seed: int = 42,
     time_limit_seconds: float = 5.0,
     depot_config: Optional[Dict[str, Any]] = None,
+    depot_config_path: Optional[Union[str, Path]] = None,
     fleet_config: Optional[Dict[str, Any]] = None,
+    fleet_config_path: Optional[Union[str, Path]] = None,
     region_config: Optional[Dict[str, Any]] = None,
+    buffer_deg: float = DEFAULT_BBOX_BUFFER_DEG,
+    buffer_km: Optional[float] = None,
     force_refresh_graph: bool = False,
 ) -> Dict[str, Any]:
-    """Execute the full end-to-end route optimization pipeline."""
+    """Execute the full end-to-end India-wide route optimization pipeline."""
     resolved_orders_path = Path(orders_csv_path)
     if not resolved_orders_path.is_absolute():
         resolved_orders_path = REPO_ROOT / resolved_orders_path
@@ -205,28 +197,51 @@ def run_pipeline(
     )
 
     # 3. Load fleet and depot parameters (depot kept separate from orders).
+    # If no depot is explicitly provided, derive a central depot at the order centroid.
     print("[3/11] Loading depot and fleet parameters...")
-    depot = load_depot_location(depot_config=depot_config or DEPOT_CONFIG)
-    fleet = load_fleet_parameters(fleet_config=fleet_config or FLEET_CONFIG)
+    depot = load_depot_location(
+        depot_config=depot_config,
+        config_path=depot_config_path,
+        orders_df=orders_df,
+    )
+    fleet = load_fleet_parameters(
+        fleet_config=fleet_config or (None if fleet_config_path else FLEET_CONFIG),
+        config_path=fleet_config_path,
+    )
     depot_index = int((fleet_config or FLEET_CONFIG).get("depot_index", 0))
-    _, demands_with_depot = prepare_locations_with_depot(orders_df, depot)
+    coords_with_depot, demands_with_depot = prepare_locations_with_depot(orders_df, depot)
     print(
         f"       Depot: {depot['depot_id']} ({depot['latitude']}, {depot['longitude']}) | "
         f"Fleet: {fleet['num_vehicles']} vehicles, "
         f"capacities={fleet['vehicle_capacities']}"
     )
 
-    # 4. Download or load cached OpenStreetMap road graph.
+    # 4. Dynamically determine road-network area from depot + delivery stops and load/cache OSM graph.
     print("[4/11] Loading OpenStreetMap driving road network...")
-    reg_cfg = region_config or REGION_CONFIG
-    road_graph = download_road_network(
-        place_name=reg_cfg.get("place_name"),
-        bbox=reg_cfg.get("bbox"),
-        center_point=reg_cfg.get("center_point"),
-        dist_meters=float(reg_cfg.get("dist_meters", 1000.0)),
-        network_type=str(reg_cfg.get("network_type", "drive")),
-        force_refresh=force_refresh_graph,
-    )
+    if region_config is not None:
+        road_graph = download_road_network(
+            place_name=region_config.get("place_name"),
+            bbox=region_config.get("bbox"),
+            center_point=region_config.get("center_point"),
+            dist_meters=float(region_config.get("dist_meters", 2500.0)),
+            network_type=str(region_config.get("network_type", "drive")),
+            force_refresh=force_refresh_graph,
+        )
+    else:
+        dynamic_bbox = compute_bounding_box(
+            coords_with_depot,
+            buffer_deg=buffer_deg,
+            buffer_km=buffer_km,
+            enforce_india_bounds=True,
+        )
+        print(f"       Dynamic India-validated bbox (W, S, E, N): {dynamic_bbox}")
+        road_graph = build_road_graph(
+            locations=coords_with_depot,
+            buffer_deg=buffer_deg,
+            buffer_km=buffer_km,
+            force_refresh=force_refresh_graph,
+            enforce_india_bounds=True,
+        )
     graph_stats = get_graph_summary(road_graph)
     print(
         f"       Graph ready: {graph_stats['num_nodes']} nodes, "
@@ -418,6 +433,42 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         help="OR-Tools solver time limit in seconds (default: 5.0).",
     )
     parser.add_argument(
+        "--depot-lat",
+        type=float,
+        default=None,
+        help="Optional depot latitude within India [6.5, 35.7].",
+    )
+    parser.add_argument(
+        "--depot-lon",
+        type=float,
+        default=None,
+        help="Optional depot longitude within India [68.1, 97.4].",
+    )
+    parser.add_argument(
+        "--depot-config",
+        type=Path,
+        default=None,
+        help="Optional JSON file containing depot coordinates.",
+    )
+    parser.add_argument(
+        "--fleet-config",
+        type=Path,
+        default=None,
+        help="Optional JSON file containing fleet parameters.",
+    )
+    parser.add_argument(
+        "--buffer-deg",
+        type=float,
+        default=DEFAULT_BBOX_BUFFER_DEG,
+        help="Geographical buffer (degrees) around delivery area for OSM download.",
+    )
+    parser.add_argument(
+        "--buffer-km",
+        type=float,
+        default=None,
+        help="Optional geographical buffer in kilometers (overrides --buffer-deg).",
+    )
+    parser.add_argument(
         "--force-refresh-graph",
         action="store_true",
         help="Re-download the OSM road network instead of using the local GraphML cache.",
@@ -439,6 +490,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     )
 
     try:
+        explicit_depot = None
+        if args.depot_lat is not None or args.depot_lon is not None:
+            if args.depot_lat is None or args.depot_lon is None:
+                raise ValueError("Provide both --depot-lat and --depot-lon together.")
+            explicit_depot = {
+                "depot_id": "DEPOT-01",
+                "name": "Configured Depot",
+                "latitude": args.depot_lat,
+                "longitude": args.depot_lon,
+            }
+
         run_pipeline(
             orders_csv_path=args.orders,
             output_dir=args.output_dir,
@@ -446,6 +508,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             baseline_strategy=args.baseline,
             random_seed=args.seed,
             time_limit_seconds=args.time_limit,
+            depot_config=explicit_depot,
+            depot_config_path=args.depot_config,
+            fleet_config_path=args.fleet_config,
+            buffer_deg=args.buffer_deg,
+            buffer_km=args.buffer_km,
             force_refresh_graph=args.force_refresh_graph,
         )
         return 0

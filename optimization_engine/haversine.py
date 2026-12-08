@@ -161,12 +161,11 @@ def pairwise_haversine_matrix(coordinates: np.ndarray) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    # Sample Bengaluru coordinates: Koramangala Depot -> Indiranagar & Whitefield
-    depot = (12.9352, 77.6245)
-    indiranagar = (12.9784, 77.6408)
-    whitefield = (12.9698, 77.7500)
+    # Sample Indian city coordinates: New Delhi -> Mumbai and Chennai -> Hyderabad
+    delhi = (28.6139, 77.2090)
+    mumbai = (19.0760, 72.8777)
+    chennai = (13.0827, 80.2707)
+    hyderabad = (17.3850, 78.4867)
 
-    d_ind = haversine(*depot, *indiranagar)
-    d_wht = haversine(*depot, *whitefield)
-    print(f"Straight-line Haversine (Depot -> Indiranagar): {d_ind:.3f} km")
-    print(f"Straight-line Haversine (Depot -> Whitefield):  {d_wht:.3f} km")
+    print(f"Straight-line Haversine (Delhi -> Mumbai):      {haversine(*delhi, *mumbai):.3f} km")
+    print(f"Straight-line Haversine (Chennai -> Hyderabad): {haversine(*chennai, *hyderabad):.3f} km")

@@ -1,3 +1,3 @@
 algorithm,num_locations,num_orders,unique_snapped_nodes,total_off_diagonal_pairs,unique_directed_node_pairs,same_snapped_node_pairs_skipped,queries_executed,avoided_redundant_queries,reachable_pairs,unreachable_pairs_count,total_explored_nodes,avg_explored_nodes_per_query,search_execution_time_s,search_execution_time_ms,total_execution_time_s,total_execution_time_ms,mean_distance_km,max_distance_km
-dijkstra,21,20,11,420,110,38,11,409,420,0,10638,967.09,0.030268,30.268,0.033203,33.203,1.8892,3.1696
-astar,21,20,11,420,110,38,110,310,420,0,24544,223.13,0.136957,136.957,0.139064,139.064,1.8892,3.1696
+dijkstra,21,20,11,420,110,38,11,409,420,0,10621,965.55,0.063205,63.205,0.066333,66.333,1.9393,3.1696
+astar,21,20,11,420,110,38,110,310,420,0,25929,235.72,0.306327,306.327,0.311318,311.318,1.9393,3.1696
