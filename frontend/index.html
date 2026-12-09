@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — RouteFlow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 18c4 0 3-12 8-12s4 8 8 8' fill='none' stroke='%235B91A3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/shell.css">
+<style>
+  .signin{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+  @media (max-width:860px){.signin{grid-template-columns:minmax(0,1fr)}}
+  .pitch{background:var(--navy);color:var(--on-navy);padding:40px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+  @media (max-width:860px){.pitch{padding:26px 22px;gap:14px}}
+  .pitch .brand{display:flex;align-items:center;gap:10px}
+  .pitch .brand svg{width:26px;height:26px;color:var(--mint)}
+  .pitch .brand b{font-size:21px;color:#fff;font-weight:700;letter-spacing:-.02em}
+  .pitch h1{font-size:29px;color:#fff;max-width:17ch;line-height:1.15}
+  .pitch p{color:color-mix(in srgb,var(--mint) 74%,transparent);max-width:46ch;font-size:14.5px}
+  .roles{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .roleline{display:flex;gap:10px;align-items:flex-start;font-size:13px;
+    color:color-mix(in srgb,var(--mint) 82%,transparent)}
+  .roleline b{color:#fff;font-weight:600;min-width:104px;display:inline-block}
+  .formside{display:flex;align-items:center;justify-content:center;padding:32px 22px;background:var(--page)}
+  .formbox{width:100%;max-width:382px}
+  .formbox h2{font-size:19px;margin-bottom:4px}
+  .formbox > p{color:var(--ink-3);font-size:13px;margin-bottom:20px}
+  .rowline{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 14px}
+  .demo{margin-top:18px;padding:12px 14px;border:1px dashed var(--accent-32);border-radius:var(--r);background:var(--accent-08)}
+  .demo b{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  .demo .btn{width:100%;margin-bottom:6px;justify-content:space-between;font-size:12.5px}
+  .demo code{font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<main class="signin">
+  <section class="pitch">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18c4 0 3-12 8-12s4 8 8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3" cy="18" r="2.2" fill="currentColor"/><circle cx="19" cy="14" r="2.2" fill="currentColor"/></svg>
+      <b>RouteFlow</b>
+    </div>
+    <h1>Vehicle routing and delivery operations.</h1>
+    <p>Accounts are issued, never self-registered. Each person signs in to the portal their role allows.</p>
+    <div class="roles">
+      <span class="roleline"><b>Super Admin</b>Creates branches and branch admin accounts</span>
+      <span class="roleline"><b>Branch Admin</b>Runs one branch: orders, drivers, tracking</span>
+      <span class="roleline"><b>Driver</b>Their own run, route and delivery updates</span>
+    </div>
+  </section>
+
+  <section class="formside">
+    <div class="formbox">
+      <h2>Sign in</h2>
+      <p>Use the account your administrator issued.</p>
+      <form id="signin" novalidate>
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input class="input" type="email" id="email" name="email" autocomplete="username" placeholder="you@routeflow.app">
+          <span class="err" data-err="email"></span>
+        </div>
+        <div class="field">
+          <label for="password">Password <span class="req">*</span></label>
+          <div class="pwfield"><input class="input" type="password" id="password" name="password" autocomplete="current-password"></div>
+          <span class="err" data-err="password"></span>
+        </div>
+        <div class="rowline">
+          <span></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="forgot">Forgot password?</button>
+        </div>
+        <span class="err" data-err="form" style="margin-bottom:10px"></span>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="go">Sign in</button>
+      </form>
+
+      <div class="demo" id="demo" hidden>
+        <b>Mock accounts · shown only while no backend is connected</b>
+        <button class="btn btn-sm" data-demo="super@routeflow.app">Super Admin<code>super@routeflow.app</code></button>
+        <button class="btn btn-sm" data-demo="chennai.admin@routeflow.app">Branch Admin · Chennai<code>chennai.admin@routeflow.app</code></button>
+        <button class="btn btn-sm" data-demo="bengaluru.admin@routeflow.app">Branch Admin · Bengaluru<code>bengaluru.admin@routeflow.app</code></button>
+        <button class="btn btn-sm" data-demo="arun@routeflow.app">Driver<code>arun@routeflow.app</code></button>
+        <p class="hint" style="margin-top:6px">Password <code>demo</code>. These exist only in the mock fixture — no account is created and nothing is sent anywhere. This panel disappears when <code>USE_MOCKS</code> is false.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/config/app.js"></script>
+<script src="assets/js/config/supabase.js"></script>
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/core/session.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/core/password.js"></script>
+<script src="assets/js/mocks/mock-data.js"></script>
+<script src="assets/js/mocks/mock-api.js"></script>
+<script src="assets/js/services/authService.js"></script>
+<script src="assets/js/pages/login.js"></script>
+</body>
+</html>
