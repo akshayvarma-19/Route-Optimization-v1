@@ -1,0 +1,4 @@
+strategy,total_distance_km,vehicles_used,avg_distance_per_vehicle_km,estimated_travel_time_min,estimated_operating_cost,distance_reduction_vs_opt_km,distance_reduction_vs_opt_pct,vehicle_reduction_vs_opt
+Baseline (sequential),38.16,4,9.54,81.77,457.92,19.6303,51.44,1
+Baseline (random),48.1876,4,12.0469,103.26,578.25,29.6579,61.55,1
+Optimized (OR-Tools CVRP),18.5297,3,6.1766,39.71,222.36,0.0,0.0,0

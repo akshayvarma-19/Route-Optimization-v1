@@ -1,0 +1,21 @@
+{
+  "algorithm": "dijkstra",
+  "num_locations": 21,
+  "num_orders": 20,
+  "unique_snapped_nodes": 11,
+  "total_off_diagonal_pairs": 420,
+  "unique_directed_node_pairs": 110,
+  "same_snapped_node_pairs_skipped": 38,
+  "queries_executed": 11,
+  "avoided_redundant_queries": 409,
+  "reachable_pairs": 420,
+  "unreachable_pairs_count": 0,
+  "total_explored_nodes": 10621,
+  "avg_explored_nodes_per_query": 965.55,
+  "search_execution_time_s": 0.063205,
+  "search_execution_time_ms": 63.205,
+  "total_execution_time_s": 0.066333,
+  "total_execution_time_ms": 66.333,
+  "mean_distance_km": 1.9393,
+  "max_distance_km": 3.1696
+}
