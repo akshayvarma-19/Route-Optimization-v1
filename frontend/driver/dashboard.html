@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — RouteFlow Driver</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 18c4 0 3-12 8-12s4 8 8 8' fill='none' stroke='%235B91A3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+</head>
+<body class="driver">
+<div class="dapp">
+  <aside id="drail"></aside>
+  <div style="min-width:0;display:flex;flex-direction:column">
+    <header class="dtop" id="dtop"></header>
+    <main class="dmain">
+      <div id="duty"></div>
+      <div class="dstats" id="stats"></div>
+      <div id="next"></div>
+      <div class="sectionhead"><h2>Today's deliveries</h2><span class="right" id="todaycount"></span></div>
+      <ul class="dlist" id="today"></ul>
+    </main>
+  </div>
+</div>
+<nav class="bottomnav" id="bottomnav" aria-label="Driver sections"></nav>
+
+<script src="../assets/js/config/app.js"></script>
+<script src="../assets/js/config/supabase.js"></script>
+<script src="../assets/js/core/api.js"></script>
+<script src="../assets/js/core/session.js"></script>
+<script src="../assets/js/core/ui.js"></script>
+<script src="../assets/js/mocks/mock-data.js"></script>
+<script src="../assets/js/mocks/mock-api.js"></script>
+<script src="../assets/js/services/authService.js"></script>
+<script src="../assets/js/services/orderService.js"></script>
+<script src="../assets/js/services/driverService.js"></script>
+<script src="../assets/js/services/routeService.js"></script>
+<script src="../assets/js/services/accountService.js"></script>
+<script src="../assets/js/core/shell.js"></script>
+<script src="../assets/js/components/status-update.js"></script>
+<script src="../assets/js/pages/driver-dashboard.js"></script>
+</body>
+</html>

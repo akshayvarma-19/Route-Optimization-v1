@@ -1,0 +1,4 @@
+assets/js/config/env.js
+.env
+.DS_Store
+node_modules/

@@ -1,0 +1,11 @@
+customer_name,customer_phone,delivery_address,area,pincode,lat,lng,weight_kg,priority,time_window
+Meera Sundaram,+91 98765 45011,"14, 2nd Street, Kilpauk, Chennai 600010",Kilpauk,600010,13.0825,80.2400,18,standard,am
+Rajesh Iyer,+91 98765 45012,"5, Bharathi Salai, Royapuram, Chennai 600013",Royapuram,600013,13.1095,80.2940,34,express,am
+Fathima Noor,+91 98765 45013,"22, Lake Road, Mandaveli, Chennai 600028",Mandaveli,600028,13.0280,80.2660,12,standard,pm
+Suresh Babu,+91 98765 45014,"9, Officers Colony, Adambakkam, Chennai 600088",Adambakkam,600088,12.9880,80.2000,27,standard,any
+Anjali Menon,+91 98765 45015,"31, MG Road, Virugambakkam, Chennai 600092",Virugambakkam,600092,13.0520,80.1900,41,express,am
+Vimal Raj,+91 98765 45016,"7, Temple Street, Korattur, Chennai 600080",Korattur,600080,13.1130,80.1830,22,standard,any
+Deepak Shetty,,"18, Park Road, Perambur, Chennai 600082",Perambur,600082,notanumber,80.2410,16,standard,any
+Priya Das,+91 98765 45018,,Ambattur,600053,13.1150,80.1600,19,urgent,am
+Karthik Vel,+91 98765 45019,"44, 1st Main Road, Saligramam, Chennai 600093",Saligramam,600093,13.0480,80.1980,-5,standard,evening
+Sneha Rao,+91 98765 45020,"3, Bazaar Street, Thiruverkadu, Chennai 600077",Thiruverkadu,600077,13.0710,80.1050,29,standard,pm

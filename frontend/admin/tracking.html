@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Driver Tracking — RouteFlow Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 18c4 0 3-12 8-12s4 8 8 8' fill='none' stroke='%235B91A3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar">
+      <h1>Live Driver Tracking</h1>
+      <span class="sub" id="feed"></span>
+      <div class="right"><button class="btn btn-sm" id="refresh">Refresh</button></div>
+    </header>
+
+    <div class="page">
+      <div class="branchbar" id="branchbar"></div>
+      <div id="gpsnote"></div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h">
+            <h2>Active drivers</h2>
+            <div class="right"><span class="sub" id="maphint">Select a driver to follow their run</span></div>
+          </div>
+          <div class="map tall" id="mapwrap">
+            <div id="map"></div>
+        <div class="legend"><span><i class="driver"></i>Driver position</span><span><i class="depot"></i>Depot</span><span><i></i>Remaining</span><span><i class="now"></i>In transit</span><span><i class="done"></i>Completed</span></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-h" style="gap:8px">
+              <div class="search" style="flex:1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4" stroke-linecap="round"/></svg>
+                <input class="input" type="search" id="q" placeholder="Find driver by name or ID" aria-label="Find a driver">
+              </div>
+            </div>
+            <div id="list" class="card-b flush"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h2>Driver detail</h2></div>
+            <div class="card-b" id="detail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/config/app.js"></script>
+<script src="../assets/js/config/supabase.js"></script>
+<script src="../assets/js/core/api.js"></script>
+<script src="../assets/js/core/session.js"></script>
+<script src="../assets/js/core/ui.js"></script>
+<script src="../assets/js/mocks/mock-data.js"></script>
+<script src="../assets/js/mocks/mock-api.js"></script>
+<script src="../assets/js/services/authService.js"></script>
+<script src="../assets/js/services/driverService.js"></script>
+<script src="../assets/js/services/routeService.js"></script>
+<script src="../assets/js/services/orderService.js"></script>
+<script src="../assets/js/services/trackingService.js"></script>
+<script src="../assets/js/core/password.js"></script>
+<script src="../assets/js/services/accountService.js"></script>
+<script src="../assets/js/services/branchService.js"></script>
+<script src="../assets/js/components/credentials.js"></script>
+<script src="../assets/js/core/shell.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../assets/js/components/map.js"></script>
+<script src="../assets/js/pages/admin-tracking.js"></script>
+</body>
+</html>
