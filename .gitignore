@@ -1,0 +1,17 @@
+# Environment & local secrets
+.env
+frontend/assets/js/config/env.js
+
+# Dependencies & build caches
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db

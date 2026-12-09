@@ -4,14 +4,15 @@
    USE_MOCKS true  → every service answers from assets/js/mocks/ (labelled in the UI)
    USE_MOCKS false → every service calls API_BASE over fetch, unchanged otherwise
    ========================================================================== */
+const __env = window.ENV || {};
 window.CONFIG = {
   APP_NAME: "RouteFlow",
   VERSION: "0.3.0",
 
-  /* Flip this when the API is live. Nothing else in the app needs editing. */
-  USE_MOCKS: true,
+  /* Controlled via root `.env` (synced to `env.js` / served at `/assets/js/config/env.js`). */
+  USE_MOCKS: typeof __env.USE_MOCKS === "boolean" ? __env.USE_MOCKS : true,
 
-  API_BASE: "/api",
+  API_BASE: __env.API_BASE || "/api",
   MOCK_LATENCY_MS: [160, 380],
 
   /* Status vocabulary shared with the backend */

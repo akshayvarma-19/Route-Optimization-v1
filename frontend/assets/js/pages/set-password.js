@@ -10,7 +10,9 @@
 (function () {
   "use strict";
   const box = document.getElementById("box");
-  const invited = new URLSearchParams(location.search).get("account");
+  const qs = new URLSearchParams(location.search);
+  const invited = qs.get("account") || qs.get("email");
+  const inviteToken = qs.get("token");
   const session = Session.get();
 
   function signInFirst() {
@@ -25,10 +27,12 @@
   }
 
   function form() {
+    const whoEmail = inviteToken && invited ? invited : session.email;
     box.innerHTML =
       '<h2 style="font-size:17px">Choose your password</h2>' +
-      '<p class="muted" style="margin:6px 0 16px;font-size:13px">Signed in as <b>' + UI.esc(session.email) +
-        '</b>. Your temporary password stops working once you save this.</p>' +
+      '<p class="muted" style="margin:6px 0 16px;font-size:13px">' +
+        (inviteToken ? 'Setting up account for <b>' : 'Signed in as <b>') + UI.esc(whoEmail) +
+        '</b>. Your temporary credential stops working once you save this.</p>' +
       '<form id="pwform" novalidate>' +
         '<div class="field"><label for="pw1">New password <span class="req">*</span></label>' +
           '<div class="pwfield"><input class="input" type="password" id="pw1" name="pw1" autocomplete="new-password"></div>' +
@@ -56,7 +60,7 @@
       btn.disabled = true;
       btn.innerHTML = '<span class="spin"></span>Saving…';
       try {
-        const updated = await authService.setPassword(a);
+        const updated = await authService.setPassword(a, inviteToken ? { email: invited, token: inviteToken } : {});
         UI.toast("Password set");
         location.replace(Session.homeFor(updated.role));
       } catch (err) {
@@ -71,6 +75,6 @@
     });
   }
 
-  if (!session) signInFirst();
+  if (!session && !(inviteToken && invited)) signInFirst();
   else form();
 })();

@@ -1,0 +1,9 @@
+# Combined Python dependencies for optimization_engine/ and ML/
+pandas
+numpy
+osmnx
+networkx
+ortools
+folium
+scikit-learn
+joblib

@@ -53,10 +53,10 @@ window.accountService = (function () {
   /* mode: "invite" (no password set; a setup link is issued) or "temp" */
   async function createBranchAdmin(payload, mode) {
     assertSuper();
-    const temp = mode === "temp" ? Password.temporary() : null;
+    const temp = CONFIG.USE_MOCKS && mode === "temp" ? Password.temporary() : null;
     const hash = temp ? await Password.digest(temp) : null;
-    const created = await Api.post("/users", {
-      body: Object.assign({ role: "branch_admin", setup_mode: mode }, payload),
+    const res = await Api.post("/users", {
+      body: Object.assign({ role: "branch_admin", mode: mode, setup_mode: mode }, payload),
       mock: () => {
         if (MockApi.findUserByEmail(payload.email)) {
           throw new ApiError(409, "An account already uses " + payload.email + ".");
@@ -75,18 +75,22 @@ window.accountService = (function () {
         });
       }
     });
-    return { user: created, temp_password: temp, setup_link: setupLink(created) };
+    const created = res.user || res;
+    const cred = res.credential || {};
+    const outTemp = CONFIG.USE_MOCKS ? temp : (res.temp_password || (cred.type === "temp_password" ? cred.value : null));
+    const link = CONFIG.USE_MOCKS ? setupLink(created) : (res.setup_link || setupLink(created, cred.token));
+    return { user: created, temp_password: outTemp, setup_link: link };
   }
 
   /* A driver account and a driver record are created together. */
   async function createDriver(payload, mode, licenceFile) {
     const branchId = actor().role === "branch_admin" ? actor().branch_id : payload.branch_id;
     assertBranchScope(branchId);
-    const temp = mode === "temp" ? Password.temporary() : null;
+    const temp = CONFIG.USE_MOCKS && mode === "temp" ? Password.temporary() : null;
     const hash = temp ? await Password.digest(temp) : null;
 
     const result = await Api.post("/drivers", {
-      body: Object.assign({}, payload, { branch_id: branchId, setup_mode: mode }),
+      body: Object.assign({}, payload, { branch_id: branchId, mode: mode, setup_mode: mode }),
       mock: () => {
         if (MockApi.findUserByEmail(payload.email)) {
           throw new ApiError(409, "An account already uses " + payload.email + ".");
@@ -115,7 +119,10 @@ window.accountService = (function () {
         return { driver, user };
       }
     });
-    return { driver: result.driver, user: result.user, temp_password: temp, setup_link: setupLink(result.user) };
+    const cred = result.credential || {};
+    const outTemp = CONFIG.USE_MOCKS ? temp : (result.temp_password || (cred.type === "temp_password" ? cred.value : null));
+    const link = CONFIG.USE_MOCKS ? setupLink(result.user) : (result.setup_link || setupLink(result.user, cred.token));
+    return { driver: result.driver, user: result.user, temp_password: outTemp, setup_link: link };
   }
 
   const updateUser = (id, patch) => Api.put("/users/" + id, {
@@ -148,9 +155,9 @@ window.accountService = (function () {
 
   /* Issues a new temporary password, or re-issues the invitation. */
   async function resetPassword(id, mode) {
-    const temp = mode === "temp" ? Password.temporary() : null;
+    const temp = CONFIG.USE_MOCKS && mode === "temp" ? Password.temporary() : null;
     const hash = temp ? await Password.digest(temp) : null;
-    const user = await Api.post("/users/" + id + "/reset-password", {
+    const res = await Api.post("/users/" + id + "/reset-password", {
       body: { mode },
       mock: () => {
         const u = MockApi.users().find(x => x.id === id);
@@ -163,7 +170,11 @@ window.accountService = (function () {
         });
       }
     });
-    return { user, temp_password: temp, setup_link: setupLink(user) };
+    const user = res.user || res;
+    const cred = res.credential || {};
+    const outTemp = CONFIG.USE_MOCKS ? temp : (res.temp_password || (cred.type === "temp_password" ? cred.value : null));
+    const link = CONFIG.USE_MOCKS ? setupLink(user) : (res.setup_link || setupLink(user, cred.token));
+    return { user, temp_password: outTemp, setup_link: link };
   }
 
   /* ---------------------------------------------------------- licences -- */
@@ -204,9 +215,10 @@ window.accountService = (function () {
 
   /* Where a newly created user finishes setup. Shown on screen because no mail
      service is connected; the backend should email a single-use token instead. */
-  function setupLink(user) {
+  function setupLink(user, token) {
     const base = location.origin + location.pathname.replace(/\/[^/]*$/, "/").replace(/\/(super|admin|driver)\/$/, "/");
-    return base + "set-password.html?account=" + encodeURIComponent(user.email);
+    return base + "set-password.html?account=" + encodeURIComponent(user.email) +
+      (token ? "&token=" + encodeURIComponent(token) : "");
   }
 
   return { listUsers, getUser, createBranchAdmin, createDriver, updateUser, setStatus,

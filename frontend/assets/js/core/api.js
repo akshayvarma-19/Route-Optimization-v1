@@ -50,7 +50,8 @@ window.Api = (function () {
     if (!res.ok) {
       let detail = null;
       try { detail = await res.json(); } catch (e) {}
-      throw new ApiError(res.status, (detail && detail.message) || ("Request failed (" + res.status + ")"), detail);
+      const msg = (detail && (detail.message || (detail.error && detail.error.message))) || ("Request failed (" + res.status + ")");
+      throw new ApiError(res.status, msg, detail);
     }
     return res.status === 204 ? null : res.json();
   }

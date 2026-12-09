@@ -6,16 +6,25 @@ a 2D input expected by Scikit-learn, and prints the predicted travel time.
 """
 
 import math
+import os
+import sys
 from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
 
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from optimization_engine.env_config import get_env_str
+
 
 def get_model_path() -> Path:
-    """Build the path to the saved model relative to this script."""
-    # __file__ points to ml/predict.py.
-    # .resolve().parent gives the `ml/` folder regardless of where you run `py`.
+    """Build the path to the saved model from combined `.env` or relative to this script."""
+    configured = get_env_str("ML_MODEL_PATH", "")
+    if configured:
+        p = Path(configured)
+        return p if p.is_absolute() else (_REPO_ROOT / p)
     ml_dir = Path(__file__).resolve().parent
     return ml_dir / "models" / "random_forest_model.joblib"
 

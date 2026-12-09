@@ -1,0 +1,14 @@
+{
+  "name": "route-optimization-v1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RouteFlow unified website: frontend, backend API, OR-Tools optimization engine, and ML travel-time predictor.",
+  "scripts": {
+    "sync-env": "node scripts/sync-env.js",
+    "start": "node scripts/sync-env.js && node backend/src/server.js",
+    "dev": "node scripts/sync-env.js && node --watch backend/src/server.js",
+    "migrate": "node backend/src/migrate.js",
+    "seed": "node backend/src/seed.js",
+    "optimize": "python optimization_engine/main.py"
+  }
+}

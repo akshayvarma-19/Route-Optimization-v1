@@ -6,6 +6,7 @@ data into train/test sets, and trains Linear Regression and Random Forest
 Regression models to predict `travel_min` from `distance_km`.
 """
 
+import sys
 from pathlib import Path
 import joblib
 import numpy as np
@@ -15,13 +16,17 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from optimization_engine.env_config import get_env_str
+
 
 def get_dataset_path() -> Path:
-    """Build the path to `data/travel_matrix.csv` relative to this script."""
-    # __file__ is the path to this script (ml/train_model.py).
-    # .resolve().parent gives the `ml/` folder; .parent again gives `routeproj/`.
-    project_root = Path(__file__).resolve().parent.parent
-    return project_root / "data" / "travel_matrix.csv"
+    """Build the path to `data/travel_matrix.csv` from combined `.env` or relative to repo root."""
+    configured = get_env_str("ML_DATASET_PATH", "data/travel_matrix.csv")
+    p = Path(configured)
+    return p if p.is_absolute() else (_REPO_ROOT / p)
 
 
 def load_travel_matrix(csv_path: Path) -> pd.DataFrame:

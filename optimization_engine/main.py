@@ -31,6 +31,7 @@ if __package__ in (None, ""):
     if _repo_root not in sys.path:
         sys.path.insert(0, _repo_root)
 
+from optimization_engine.env_config import get_env_float, get_env_int, get_env_str
 from optimization_engine.baseline import run_all_baselines, run_naive_baseline
 from optimization_engine.cost_analysis import (
     compare_multiple_baselines,
@@ -58,24 +59,27 @@ from optimization_engine.road_network import (
     get_graph_summary,
 )
 
-# Repository-root-resolved paths so execution works from any working directory.
+# Repository-root-resolved paths & defaults from combined `.env`.
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 ENGINE_DIR: Path = REPO_ROOT / "optimization_engine"
-DEFAULT_ORDERS_PATH: Path = ENGINE_DIR / "data" / "sample_orders.csv"
-DEFAULT_OUTPUT_DIR: Path = ENGINE_DIR / "outputs"
+_orders_rel = get_env_str("OPT_ORDERS_PATH", "optimization_engine/data/sample_orders.csv")
+_output_rel = get_env_str("OPT_OUTPUT_DIR", "optimization_engine/outputs")
+DEFAULT_ORDERS_PATH: Path = Path(_orders_rel) if Path(_orders_rel).is_absolute() else (REPO_ROOT / _orders_rel)
+DEFAULT_OUTPUT_DIR: Path = Path(_output_rel) if Path(_output_rel).is_absolute() else (REPO_ROOT / _output_rel)
 
 # Configurable algorithm selection: "astar" or "dijkstra".
-DEFAULT_ALGORITHM: str = "astar"
+DEFAULT_ALGORITHM: str = get_env_str("OPT_ALGORITHM", "astar")
 # Default geographical buffer (~1.6 km per side) added around depot + delivery stops.
 DEFAULT_BBOX_BUFFER_DEG: float = 0.015
 
 # Default fleet configuration for Capacitated Vehicle Routing (CVRP).
+_cap = get_env_int("OPT_DEFAULT_VEHICLE_CAPACITY", 100)
 FLEET_CONFIG: Dict[str, Any] = {
     "num_vehicles": 4,
-    "vehicle_capacity": 100,
-    "vehicle_capacities": [100, 100, 100, 100],
-    "average_speed_kmph": 28.0,
-    "cost_per_km": 12.0,
+    "vehicle_capacity": _cap,
+    "vehicle_capacities": [_cap, _cap, _cap, _cap],
+    "average_speed_kmph": get_env_float("OPT_AVERAGE_SPEED_KMPH", 28.0),
+    "cost_per_km": get_env_float("OPT_COST_PER_KM", 12.0),
     "depot_index": 0,
 }
 
@@ -429,8 +433,8 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument(
         "--time-limit",
         type=float,
-        default=5.0,
-        help="OR-Tools solver time limit in seconds (default: 5.0).",
+        default=get_env_float("OPT_TIME_LIMIT_SEC", 5.0),
+        help="OR-Tools solver time limit in seconds (default from OPT_TIME_LIMIT_SEC or 5.0).",
     )
     parser.add_argument(
         "--depot-lat",

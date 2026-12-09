@@ -15,7 +15,7 @@
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   const tbody = $("#tbl tbody");
-  let drivers = [], users = [], filters = { search: "", availability: "all", licence: "all" };
+  let drivers = [], users = [], branches = [], filters = { search: "", availability: "all", licence: "all" };
 
   const VEHICLES = {
     bike:  { label: "Two-wheeler",   cap: 40 },
@@ -90,9 +90,10 @@
     BRANCH = (await Shell.branchBar(session, null)) || BRANCH;
     tbody.innerHTML = '<tr><td colspan="9">' + UI.loading("Loading drivers…") + '</td></tr>';
     try {
-      [drivers, users] = await Promise.all([
+      [drivers, users, branches] = await Promise.all([
         driverService.list({ branch_id: BRANCH }),
-        accountService.listUsers({ role: "driver", branch_id: BRANCH })
+        accountService.listUsers({ role: "driver", branch_id: BRANCH }),
+        branchService.list()
       ]);
       render();
     } catch (e) {
@@ -157,7 +158,7 @@
   /* ------------------------------------------------------ create / edit */
   function driverForm(existing) {
     const d = existing || {}, v = d.vehicle || {}, l = d.licence || {};
-    const branchName = (MockData.branches.find(b => b.id === BRANCH) || {}).name || BRANCH;
+    const branchName = (branches.find(b => b.id === BRANCH) || {}).name || BRANCH;
     return '<form id="drvform" novalidate>' +
       '<div class="field"><label>Branch</label>' +
         '<input class="input" value="' + UI.esc(branchName) + '" disabled>' +

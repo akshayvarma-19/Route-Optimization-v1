@@ -49,20 +49,26 @@ window.authService = (function () {
     return Session.set(sessionFrom(res));
   }
 
-  /* First login with a temporary password, or a reset. */
-  async function setPassword(newPassword) {
+  /* First login with a temporary password, or a reset / invitation token. */
+  async function setPassword(newPassword, opts) {
+    opts = opts || {};
     const s = Session.get();
-    if (!s) throw new ApiError(401, "You are not signed in.");
+    if (!s && !(opts.token && opts.email)) throw new ApiError(401, "You are not signed in.");
     const rules = Password.check(newPassword);
     if (!rules.ok) throw new ApiError(422, "Password needs " + rules.issues.join(", ") + ".");
     const digest = await Password.digest(newPassword);
-    await Api.post("/auth/set-password", {
-      body: { password: newPassword },
+    const res = await Api.post("/auth/set-password", {
+      body: opts.token
+        ? { email: opts.email, token: opts.token, password: newPassword, new_password: newPassword }
+        : { password: newPassword, new_password: newPassword, current_password: opts.currentPassword },
       mock: () => MockApi.patchUser(s.user_id, { password_hash: digest, must_change_password: false, status: "active" })
     });
-    if (s.driver_id) {
+    if (!CONFIG.USE_MOCKS && res && res.token) {
+      return Session.set(sessionFrom(Object.assign({}, res.user || res, { token: res.token, must_change_password: false })));
+    }
+    if (s && s.driver_id && CONFIG.USE_MOCKS) {
       /* a driver finishing setup becomes an active account */
-      if (CONFIG.USE_MOCKS) MockApi.patchDriver(s.driver_id, { account_status: "active" });
+      MockApi.patchDriver(s.driver_id, { account_status: "active" });
     }
     return Session.set(Object.assign({}, s, { must_change_password: false }));
   }
